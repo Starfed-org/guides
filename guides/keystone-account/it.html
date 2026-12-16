@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="constellation-dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keystone: account, accesso e sicurezza - Starfed Guides</title>
+<meta name="description" content="Starfed community guides, in plain language. Guide della community Starfed, in parole semplici.">
+<link rel="icon" href="../../assets/logo.png" type="image/png">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="../../index.it.html"><img src="../../assets/logo.png" alt="Starfed logo"><span>Starfed Guides</span></a>
+    <nav class="lang-switch"><a href="en.html">EN</a><a href="it.html" class="active">IT</a></nav>
+  </div>
+</header>
+<main class="container">
+<nav class="breadcrumb"><a href="../../index.it.html">Guide</a> &rsaquo; Keystone: account, accesso e sicurezza</nav>
+<article class="guide">
+<h1>Keystone: account, accesso e sicurezza</h1>
+<nav class="toc"><strong>Contents</strong><ul>
+<li><a href="#1-cos-keystone">1. Cos'è Keystone</a></li>
+<li><a href="#2-il-tuo-nome-utente-ti-segue-in-ogni-servizio">2. Il tuo nome utente ti segue in ogni servizio</a></li>
+<li><a href="#3-accedere-password-pi-codice-monouso-due-passaggi">3. Accedere: password più codice monouso (due passaggi)</a></li>
+<li><a href="#4-password-ed-email-di-recupero-password">4. Password ed email di recupero password</a></li>
+<li><a href="#5-gestire-il-tuo-account-la-console-account">5. Gestire il tuo account: la console account</a></li>
+<li><a href="#6-restare-al-sicuro-checklist-anti-phishing-e-contro-le-imitazioni">6. Restare al sicuro: checklist anti-phishing e contro le imitazioni</a></li>
+<li><a href="#7-i-tuoi-dati-e-la-privacy-gdpr">7. I tuoi dati e la privacy (GDPR)</a></li>
+<li><a href="#8-quali-servizi-usano-keystone">8. Quali servizi usano Keystone</a></li>
+<li><a href="#9-ottenere-aiuto">9. Ottenere aiuto</a></li>
+<li><a href="#10-riferimento-rapido">10. Riferimento rapido</a></li>
+<li><a href="#11-glossario-in-parole-semplici">11. Glossario (in parole semplici)</a></li>
+</ul></nav>
+<p>Keystone è la <strong>porta d'ingresso</strong> di Starfed. È il nostro sistema di accesso unico (single sign-on): un nome utente, una password e un codice dell'autenticatore ti fanno accedere a chat, media, email e tutto il resto. Questa guida spiega cos'è Keystone, come il tuo nome utente passa negli altri servizi, come funziona l'accesso in due passaggi, come difenderti dal phishing e come richiedere la cancellazione dei tuoi dati.</p>
+<p>Non serve alcuna competenza tecnica. Bloccato/a? Scrivi a <strong>info@starfed.org</strong> o chiedi in <strong>#help:cadaxity.it</strong> su https://matrix.to/#/#help:cadaxity.it</p>
+<hr>
+<h2 id="1-cos-keystone">1. Cos'è Keystone</h2>
+<ul>
+<li>Keystone è il nostro sistema di login (tecnicamente un "identity provider", basato su Keycloak). La sua pagina di accesso è <strong>https://keystone.starfed.org/</strong> ed è l'<strong>unica</strong> pagina in cui digiti mai la tua password Starfed.</li>
+<li>Il tuo account vive in un "realm" chiamato <strong>starfed</strong> (pensa a un realm come alla directory della nostra organizzazione).</li>
+<li>Non c'è <strong>nessuna registrazione pubblica</strong>. Gli account vengono creati dallo staff. Quando il tuo account viene creato, ricevi un'email da <strong>keystone@starfed.org</strong> con un link per impostare la prima password; il link scade dopo 24 ore.</li>
+<li>Puoi accedere con il tuo <strong>nome utente</strong> oppure con il tuo <strong>indirizzo email</strong>.</li>
+</ul>
+<h3 id="11-la-regola-doro-degli-indirizzi">1.1 La regola d'oro degli indirizzi</h3>
+<p><strong>L'unica pagina di login legittima è https://keystone.starfed.org/</strong>. Controlla sempre la barra degli indirizzi prima di digitare la password. Ogni servizio Starfed (chat, media, email, il portale watch) ti reindirizza automaticamente a quell'indirizzo esatto; se una pagina ti chiede la password ovunque altro, è falsa. Chiudila e avvisaci nella stanza di aiuto.</p>
+<hr>
+<h2 id="2-il-tuo-nome-utente-ti-segue-in-ogni-servizio">2. Il tuo nome utente ti segue in ogni servizio</h2>
+<p>Una delle comodità di Keystone è che il tuo nome utente è lo stesso ovunque. Ecco esattamente dove appare:</p>
+<table>
+<thead><tr><th>Servizio</th><th>Indirizzo</th><th>La tua identità lì</th></tr></thead>
+<tbody>
+<tr><td>Keystone (il login stesso)</td><td>https://keystone.starfed.org/</td><td>Nome utente, password, autenticatore</td></tr>
+<tr><td>Chat (Matrix)</td><td>https://chat.cadaxity.it</td><td><code>@&lt;nomeutente&gt;:cadaxity.it</code>, creato automaticamente al primo accesso Keystone. Il tuo nome visualizzato arriva dal tuo nome Keystone.</td></tr>
+<tr><td>Libreria media (Jellyfin / Odyssey)</td><td>https://jellyfin.sardiniangale.org/</td><td>Un utente Jellyfin con lo stesso nome utente</td></tr>
+<tr><td>Richieste (Seer)</td><td>https://seer.sardiniangale.org/</td><td>Accesso tramite il tuo account Jellyfin</td></tr>
+<tr><td>Guarda ora (fast food)</td><td>https://watch.sardiniangale.org/fast/</td><td>La tua email Keystone identifica la tua lista salvata</td></tr>
+<tr><td>Email (webmail / lettore di caselle)</td><td>https://webmail.starfed.org/ e https://mailbox.starfed.org/</td><td>Accesso con Keystone; l'indirizzo della casella è separato (vedi sotto)</td></tr>
+<tr><td>Repository di codice (git)</td><td>https://git.dyno.cx/</td><td>Accesso con Keystone</td></tr>
+</tbody></table>
+<p>Cosa significa in pratica:</p>
+<ul>
+<li>Se il tuo nome utente Keystone è <code>exampleuser</code>, il tuo indirizzo chat è <code>@exampleuser:cadaxity.it</code> e il tuo nome utente Jellyfin è <code>exampleuser</code>.</li>
+<li>Il tuo <strong>indirizzo email</strong> in Keystone serve per le email di recupero password e di notifica. Non è la stessa cosa del nome utente.</li>
+<li><strong>Il tuo nome utente non può essere cambiato.</strong> È permanente: è legato al tuo indirizzo chat e ai tuoi account su ogni servizio. Se ti serve davvero un nome utente diverso, scrivi a info@starfed.org e ti aiuteremo da lì.</li>
+<li>Quando accedi a un servizio, Keystone condivide solo ciò che quel servizio necesita: di solito nome utente, nome visualizzato e indirizzo email. I servizi non vedono mai la tua password né i tuoi codici dell'autenticatore.</li>
+</ul>
+<hr>
+<h2 id="3-accedere-password-pi-codice-monouso-due-passaggi">3. Accedere: password più codice monouso (due passaggi)</h2>
+<p>Ogni accesso ha due passaggi:</p>
+<ol>
+<li><strong>Qualcosa che sai</strong>: nome utente (o email) e password.</li>
+<li><strong>Qualcosa che hai</strong>: un codice monouso (OTP) dall'app di autenticazione, oppure una passkey.</li>
+</ol>
+<h3 id="31-configurazione-alla-prima-volta">3.1 Configurazione alla prima volta</h3>
+<ol>
+<li>Vai su https://keystone.starfed.org/ e accedi con la configurazione temporanea dall'email di creazione account (o con la tua password attuale).</li>
+<li>Keystone ti chiederà di <strong>configurare un autenticatore</strong> (è obbligatorio). Apri una qualsiasi app di autenticazione sul telefono e scansiona il QR code, oppure digita manualmente la chiave di configurazione. Qualsiasi app TOTP standard va bene, per esempio: Google Authenticator, Microsoft Authenticator, Aegis, 2FAS, Ente Auth, Bitwarden o un'altra app TOTP.</li>
+<li>Inserisci il codice a 6 cifre che l'app mostra, per confermare che sia configurata.</li>
+<li>Facoltativamente, Keystone offre anche una <strong>passkey</strong> (WebAuthn): Face ID, Touch ID, Windows Hello o una chiave di sicurezza hardware come una YubiKey. Una passkey può essere aggiunta come metodo di accesso aggiuntivo; non sostituisce l'app di autenticazione.</li>
+<li>Keystone ti chiederà anche di verificare il tuo indirizzo email (un codice viene inviato lì).</li>
+</ol>
+<h3 id="32-accesso-quotidiano">3.2 Accesso quotidiano</h3>
+<ol>
+<li>Apri un qualsiasi servizio Starfed, oppure https://keystone.starfed.org/ direttamente.</li>
+<li>Inserisci nome utente (o email) e password.</li>
+<li>Inserisci il codice a 6 cifre attuale dalla tua app di autenticazione.</li>
+<li>Sei autenticato/a e il servizio da cui eri partito riprende.</li>
+</ol>
+<h3 id="33-a-proposito-di-quei-codici-otp">3.3 A proposito di quei codici (OTP)</h3>
+<ul>
+<li>Il codice cambia ogni <strong>30 secondi</strong> e funziona una <strong>sola volta</strong>.</li>
+<li>Il codice dimostra "qualcosa che hai" (il tuo telefono). È per questo che una password rubata da sola non basta per entrare nel tuo account.</li>
+<li><strong>Non condividere mai la tua password né alcun codice monouso con chicchessia.</strong> Non con lo staff, non con il "supporto", non in chat, non via email, non al telefono. Lo staff di Starfed <strong>non ti chiederà mai</strong> la password o un codice.</li>
+<li>Se qualcuno ti scrive chiedendo un codice "per sistemare il tuo account", è un attacco. Non rispondere con alcun codice; segnala il messaggio (vedi sezione 6).</li>
+</ul>
+<h3 id="34-se-perdi-il-telefono-o-lautenticatore">3.4 Se perdi il telefono o l'autenticatore</h3>
+<p>Scrivi a <strong>info@starfed.org</strong> dall'indirizzo email del tuo account. Verificheremo la tua identità e reimposteremo l'autenticatore così potrai configurarne uno nuovo. Non creare un nuovo account; recupereremo quello esistente.</p>
+<h3 id="35-hai-perso-lemail-o-la-password-o-pensi-che-il-tuo-account-sia-stato-rubato">3.5 Hai perso l'email o la password - o pensi che il tuo account sia stato rubato?</h3>
+<p>Se non riesci più ad accedere all'indirizzo email del tuo account, oppure credi che qualcun altro sia entrato nel tuo account:</p>
+<ol>
+<li>Scrivi a <strong>info@starfed.org</strong> (da qualsiasi indirizzo email hai ora) oppure chiedi in <strong>#help:cadaxity.it</strong>, e dillo chiaramente: "Ho perso l'accesso al mio account" oppure "Penso che il mio account sia stato rubato".</li>
+<li><strong>Sospendiamo subito l'account.</strong> Finché verifichiamo chi è il vero proprietario, l'account resta sospeso e nessuno può accedervi.</li>
+<li>Per verificarti ti chiederemo cose che solo il vero proprietario conosce o ha (per esempio dettagli sull'account, i tuoi dispositivi, o una chiamata con un contatto noto). Non mandare mai password o codici monouso.</li>
+<li>Una volta verificato, ti aiutiamo a impostare una nuova password, un nuovo indirizzo email se serve e un nuovo autenticatore - e l'account viene riattivato.</li>
+</ol>
+<p>Se hai solo dimenticato la password e hai ancora accesso alla tua email, usa il normale flusso "Password dimenticata?" nella sezione 4.2.</p>
+<hr>
+<h2 id="4-password-ed-email-di-recupero-password">4. Password ed email di recupero password</h2>
+<h3 id="41-regole-per-la-password">4.1 Regole per la password</h3>
+<p>La tua password deve essere di almeno <strong>12 caratteri</strong> e non deve contenere il tuo nome utente né il tuo indirizzo email. Usa una passphrase o un gestore di password.</p>
+<h3 id="42-reimpostare-una-password-dimenticata">4.2 Reimpostare una password dimenticata</h3>
+<ul>
+<li>Nella pagina di login di Keystone, usa il link <strong>"Password dimenticata?"</strong> e inserisci il tuo nome utente o la tua email.</li>
+<li>L'email di reimpostazione viene inviata <strong>solo da keystone@starfed.org</strong> (nome visualizzato "Keystone"). È l'<strong>unico</strong> indirizzo da cui arriva mai un'email di reimpostazione genuina.</li>
+<li>Se ricevi un'email di reimpostazione password da <strong>qualsiasi altro indirizzo</strong>, è un tentativo di phishing. Non cliccare alcun link, non inserire nulla e inoltrala a info@starfed.org oppure cancellala.</li>
+<li>Il link di reimpostazione è a tempo limitato. Se scade, richiedine uno nuovo.</li>
+</ul>
+<h3 id="43-la-stessa-regola-per-gli-account-ufficiali">4.3 La stessa regola per gli account ufficiali</h3>
+<ul>
+<li>Lo staff ufficiale di Starfed ti contatta solo da indirizzi <strong>@starfed.org</strong> (per esempio info@starfed.org, o la casella @starfed.org di un membro dello staff). In chat, gli amministratori del server sono quelli elencati nella guida della chat: <code>@sardiniangale:cadaxity.it</code>, <code>@ludosir:cadaxity.it</code> e <code>@dynobytes:cadaxity.it</code>.</li>
+<li>Se un account o un'email che <strong>non</strong> è da @starfed.org (e non è uno degli admin chat elencati) si spaccia per staff, chiede la tua password, i tuoi codici monouso o il tuo token di accesso della chat, è falso. Non condividere mai la password, i codici OTP o il token di accesso della chat con nessuno.</li>
+</ul>
+<hr>
+<h2 id="5-gestire-il-tuo-account-la-console-account">5. Gestire il tuo account: la console account</h2>
+<p>Su https://keystone.starfed.org/ , dopo aver accederuto, apri <strong>Account</strong> in alto a destra per gestire:</p>
+<ul>
+<li><strong>Informazioni personali</strong>: nome e indirizzo email.</li>
+<li><strong>Password</strong>: cambia la password quando vuoi.</li>
+<li><strong>Autenticatore / chiavi di sicurezza</strong>: riaggiungi o rimuovi la tua app di autenticazione o la passkey (ti verrà chiesto un codice recente per confermare).</li>
+<li><strong>Sessioni / dispositivi</strong>: vedi ogni posto in cui sei attualmente autenticato (browser, telefono, app) con posizione e ora approssimative. Puoi <strong>disconnettere</strong> le singole sessioni o <strong>tutte le sessioni</strong> insieme. Fallo subito se vedi una sessione che non riconosci, poi cambia la password e scrivi a info@starfed.org.</li>
+<li><strong>Account / applicazioni collegate</strong>: i servizi che possono usare il tuo login Keystone.</li>
+</ul>
+<h3 id="51-quanto-dura-una-sessione">5.1 Quanto dura una sessione</h3>
+<p>Keystone ti tiene autenticato per comodità: una sessione attiva dura fino a <strong>30 giorni</strong>, e le sessioni inattive scadono dopo <strong>7 giorni</strong>. Alcuni servizi aggiungono i loro limiti (per esempio il portale watch ti fa accedere di nuovo ogni 30 giorni). Disconnettersi dappertutto è sempre possibile dalla console account.</p>
+<hr>
+<h2 id="6-restare-al-sicuro-checklist-anti-phishing-e-contro-le-imitazioni">6. Restare al sicuro: checklist anti-phishing e contro le imitazioni</h2>
+<ul>
+<li>Digita la password <strong>solo</strong> su https://keystone.starfed.org/ . Controlla la barra degli indirizzi ogni volta.</li>
+<li>Le email di recupero password e account arrivano <strong>solo</strong> da <strong>keystone@starfed.org</strong>.</li>
+<li>Lo staff ufficiale sono gli indirizzi <strong>@starfed.org</strong> e, in chat, i tre admin elencati. Chiunque altro non è staff, qualsiasi cosa dica.</li>
+<li><strong>Non</strong> condividere mai la tua password, i tuoi codici monouso o il token di accesso della chat, con nessuno, per nessun motivo. Lo staff non te li chiederà mai.</li>
+<li>Se una pagina, un'email o un messaggio ti mette fretta ("urgente", "il tuo account verrà eliminato", "verifica ora"), è quasi sicuramente falsa. Fermati e chiedi in #help:cadaxity.it prima di fare qualsiasi cosa.</li>
+<li>Se pensi di aver inserito la password o un codice in una pagina falsa: cambia subito la password su keystone.starfed.org, disconnetti tutte le sessioni dalla console account e scrivi a info@starfed.org. Segnalare presto limita i danni.</li>
+</ul>
+<hr>
+<h2 id="7-i-tuoi-dati-e-la-privacy-gdpr">7. I tuoi dati e la privacy (GDPR)</h2>
+<h3 id="71-cosa-memorizziamo-di-te">7.1 Cosa memorizziamo di te</h3>
+<p>Il tuo account Keystone contiene: nome utente, indirizzo email, nome visualizzato, la tua password (memorizzata solo come hash sicuro), la registrazione del tuo autenticatore/passkey e gli eventi di accesso. I dati di identità vengono salvati ogni notte (02:17 UTC) in uno storage crittografato.</p>
+<h3 id="72-cosa-vedono-i-servizi">7.2 Cosa vedono i servizi</h3>
+<p>Quando accedi a un servizio, Keystone gli comunica il tuo nome utente, il nome visualizzato e l'indirizzo email. La tua password e i segreti dell'autenticatore non vengono mai condivisi con alcun servizio.</p>
+<h3 id="73-cancellare-il-tuo-account-e-i-tuoi-dati-diritto-alloblio">7.3 Cancellare il tuo account e i tuoi dati (diritto all'oblio)</h3>
+<p>Per richiedere la cancellazione del tuo account e dei dati associati (diritto GDPR alla cancellazione), scrivi a <strong>info@starfed.org</strong> dall'indirizzo email presente sul tuo account, specificando che vuoi che il tuo account venga eliminato. Cosa succede poi:</p>
+<ol>
+<li>Verifichiamo che la richiesta arrivi dall'email del tuo account.</li>
+<li>Il tuo login Keystone viene disabilitato e poi eliminato, il che revoca tutte le sessioni e blocca l'accesso a ogni servizio collegato: chat, media (Jellyfin/Seer/watch) ed email.</li>
+<li>Gli account associati vengono disattivati o rimossi: il tuo account chat (<code>@nomeutente:cadaxity.it</code>) viene disattivato, il tuo utente media viene rimosso, la tua casella è gestita secondo la policy sulla posta.</li>
+<li>I backup restano solo fino alla loro finestra di conservazione (per esempio, i backup della chat sono conservati 14 giorni) e poi vengono sovrascritti; dopo di che nessuna copia resta sui nostri sistemi.</li>
+</ol>
+<p>Due limiti onesti: (a) qualsiasi cosa tu abbia inviato a <strong>altri server</strong> (stanze chat federate, canali IRC, stanza pubbliche) è stata copiata lì al momento e è fuori dal nostro controllo; non possiamo eliminare le copie degli altri; (b) durante la finestra di conservazione, copie di backup possono ancora esistere finché non scadono.</p>
+<p>Puoi anche chiedere una copia dei tuoi dati (diritto di accesso) o la loro correzione (diritto di rettifica) tramite la stessa email. Puoi correggere da te nome ed email nella console account.</p>
+<hr>
+<h2 id="8-quali-servizi-usano-keystone">8. Quali servizi usano Keystone</h2>
+<table>
+<thead><tr><th>Servizio</th><th>A cosa lo usi</th></tr></thead>
+<tbody>
+<tr><td>Chat (Matrix / Element)</td><td>Crea <code>@&lt;nomeutente&gt;:cadaxity.it</code> al primo accesso</td></tr>
+<tr><td>Libreria media (Jellyfin)</td><td>Pulsante SSO sul web; Quick Connect nelle app</td></tr>
+<tr><td>Richieste (Seer)</td><td>Accesso tramite il tuo account Jellyfin</td></tr>
+<tr><td>Guarda ora (/fast/)</td><td>Accesso Keystone, sessione di 30 giorni</td></tr>
+<tr><td>Webmail email + lettore di caselle</td><td>Accesso Keystone, TOTP obbligatorio</td></tr>
+<tr><td>Repository di codice (git.dyno.cx)</td><td>Accesso Keystone</td></tr>
+</tbody></table>
+<hr>
+<h2 id="9-ottenere-aiuto">9. Ottenere aiuto</h2>
+<ul>
+<li>Stanza di chat: <strong>#help:cadaxity.it</strong>, aprila su https://matrix.to/#/#help:cadaxity.it</li>
+<li>Email: <strong>info@starfed.org</strong></li>
+<li>Stato dei servizi: https://status.starfed.org/</li>
+</ul>
+<p>Dicci il tuo nome utente (non la password, mai il codice) e cosa stavi facendo quando è successo il problema.</p>
+<hr>
+<h2 id="10-riferimento-rapido">10. Riferimento rapido</h2>
+<table>
+<thead><tr><th>Attività</th><th>Dove / come</th></tr></thead>
+<tbody>
+<tr><td>Accedere</td><td>https://keystone.starfed.org/ (nome utente o email + password + codice a 6 cifre)</td></tr>
+<tr><td>Gestire account, password, sessioni, autenticatori</td><td>Accedi, poi Account (in alto a destra) su keystone.starfed.org</td></tr>
+<tr><td>Password dimenticata</td><td>"Password dimenticata?" nella pagina di login; l'email arriva solo da keystone@starfed.org</td></tr>
+<tr><td>Configurare l'autenticatore</td><td>Obbligatorio al primo accesso; qualsiasi app TOTP va bene (QR code o chiave di configurazione)</td></tr>
+<tr><td>Aggiungere una passkey</td><td>Console account, chiavi di sicurezza (Face ID / Touch ID / Windows Hello / YubiKey)</td></tr>
+<tr><td>Disconnettersi dappertutto</td><td>Console account -&gt; sessioni -&gt; disconnetti tutto</td></tr>
+<tr><td>Perso il telefono</td><td>Scrivi a info@starfed.org dall'email del tuo account</td></tr>
+<tr><td>Email persa / account rubato</td><td>Scrivi a info@starfed.org - l'account viene sospeso finché non verifichiamo il vero proprietario</td></tr>
+<tr><td>Richiedere la cancellazione dei dati (GDPR)</td><td>Scrivi a info@starfed.org dall'email del tuo account</td></tr>
+<tr><td>Segnalare phishing / messaggi sospetti</td><td>info@starfed.org oppure #help:cadaxity.it</td></tr>
+<tr><td>Pagina di stato</td><td>https://status.starfed.org/</td></tr>
+</tbody></table>
+<hr>
+<h2 id="11-glossario-in-parole-semplici">11. Glossario (in parole semplici)</h2>
+<ul>
+<li><strong>Keystone</strong>: il nostro sistema di accesso unico; l'unico posto in cui inserisci la tua password Starfed.</li>
+<li><strong>Realm</strong>: la directory "starfed" dentro Keystone che contiene tutti i nostri account.</li>
+<li><strong>SSO (single sign-on)</strong>: accesso unico. Accedi una volta a Keystone e sei autenticato in tutti i servizi collegati.</li>
+<li><strong>OIDC (OpenID Connect)</strong>: lo standard che permette ai servizi di verificare il tuo login Keystone senza vedere mai la tua password.</li>
+<li><strong>Hash della password</strong>: una versione cifrata e unidirezionale della tua password. Possiamo verificare la password da esso ma non recuperarla.</li>
+<li><strong>TOTP / app di autenticazione</strong>: un'app che genera un nuovo codice a 6 cifre ogni 30 secondi. Obbligatoria sul tuo account.</li>
+<li><strong>OTP (codice monouso)</strong>: quei codici a 6 cifre. Uso singolo, scadono in fretta, non condividerli mai.</li>
+<li><strong>Passkey / WebAuthn</strong>: un accesso moderno che usa la biometria del dispositivo o una chiave hardware (YubiKey). Extra opzionale sul tuo account.</li>
+<li><strong>Sessione</strong>: uno stato di autenticazione su un dispositivo. Le sessioni Keystone durano fino a 30 giorni (timeout di inattività 7 giorni); alcuni servizi aggiungono limiti più brevi.</li>
+<li><strong>Azione richiesta</strong>: qualcosa che Keystone ti fa fare al prossimo accesso, come configurare l'autenticatore o verificare l'email.</li>
+<li><strong>GDPR / diritto all'oblio</strong>: il tuo diritto a far eliminare i tuoi dati personali; richiedilo scrivendo a info@starfed.org dall'email del tuo account.</li>
+<li><strong>Phishing</strong>: pagine o messaggi falsi che cercano di farti dare la password o i codici.</li>
+</ul>
+</article>
+</main>
+<footer class="site-footer">
+  Starfed Guides · <a href="mailto:info@starfed.org">info@starfed.org</a> ·
+  <a href="https://matrix.to/#/#help:cadaxity.it">#help:cadaxity.it</a> ·
+  <a href="https://status.starfed.org/">status.starfed.org</a><br>
+  <a href="https://starfed.uptimepage.dev?utm_source=status-badge&utm_medium=badge&utm_campaign=embed" target="_blank" rel="noopener"><img src="https://starfed.uptimepage.dev/api/public/v1/badge.svg" alt="Starfed Status" height="20" loading="lazy" decoding="async"></a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="constellation-dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guardare film e serie: guida utente - Starfed Guides</title>
+<meta name="description" content="Starfed community guides, in plain language. Guide della community Starfed, in parole semplici.">
+<link rel="icon" href="../../assets/logo.png" type="image/png">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="../../index.it.html"><img src="../../assets/logo.png" alt="Starfed logo"><span>Starfed Guides</span></a>
+    <nav class="lang-switch"><a href="en.html">EN</a><a href="it.html" class="active">IT</a></nav>
+  </div>
+</header>
+<main class="container">
+<nav class="breadcrumb"><a href="../../index.it.html">Guide</a> &rsaquo; Guardare film e serie: guida utente</nav>
+<article class="guide">
+<h1>Guardare film e serie: guida utente</h1>
+<nav class="toc"><strong>Contents</strong><ul>
+<li><a href="#1-la-porta-dingresso-watchsardiniangaleorg">1. La porta d'ingresso: watch.sardiniangale.org</a></li>
+<li><a href="#2-dine-in-guardare-dalla-nostra-libreria-jellyfin-odyssey">2. Dine in: guardare dalla nostra libreria (Jellyfin / Odyssey)</a></li>
+<li><a href="#3-fast-food-guarda-ora-stream-di-terze-parti">3. Fast food: guarda ora (stream di terze parti)</a></li>
+<li><a href="#4-dine-in-vs-fast-food-confronto-rapido">4. Dine in vs fast food: confronto rapido</a></li>
+<li><a href="#5-guardare-su-tv-telefono-o-computer-con-altre-app-client-jellyfin-esterni">5. Guardare su TV, telefono o computer con altre app (client Jellyfin esterni)</a></li>
+<li><a href="#6-richiedere-qualcosa-che-non-in-libreria-solo-un-puntatore">6. Richiedere qualcosa che non è in libreria (solo un puntatore)</a></li>
+<li><a href="#7-la-privacy-in-un-paragrafo">7. La privacy in un paragrafo</a></li>
+<li><a href="#8-ottenere-aiuto">8. Ottenere aiuto</a></li>
+<li><a href="#9-riferimento-rapido">9. Riferimento rapido</a></li>
+<li><a href="#10-glossario-in-parole-semplici">10. Glossario (in parole semplici)</a></li>
+</ul></nav>
+<p>Questa guida spiega come <strong>guardare</strong> film e serie su Starfed. Non parla di richiedere nuovi titoli (quello avviene in Seer, vedi il riferimento nella sezione 3). Copre i due modi per guardare da <strong>https://watch.sardiniangale.org</strong>, gli avvisi da leggere prima di usare l'opzione istantanea e come guardare su TV, telefono o computer con altre app.</p>
+<p>Non serve alcuna competenza tecnica. Bloccato/a? Scrivi a <strong>info@starfed.org</strong> o chiedi in <strong>#help:cadaxity.it</strong> su https://matrix.to/#/#help:cadaxity.it</p>
+<hr>
+<h2 id="1-la-porta-dingresso-watchsardiniangaleorg">1. La porta d'ingresso: watch.sardiniangale.org</h2>
+<p>Apri <strong>https://watch.sardiniangale.org</strong> in un qualsiasi browser. Atterri su una pagina che dice "Two ways to watch. Same kitchen." ("Due modi per guardare. La stessa cucina.") e mostra due grandi pulsanti:</p>
+<table>
+<thead><tr><th>Pulsante</th><th>Cosa significa</th><th>Ideale per</th></tr></thead>
+<tbody>
+<tr><td><strong>Dine in</strong></td><td>Guardare dalla <strong>nostra libreria</strong> (Jellyfin, con marchio Odyssey). Richiedi un titolo in anticipo in Seer, viene aggiunto alla libreria, poi lo guardi.</td><td>Grande schermo, qualità migliore, scelta più ampia. Costa un po' di attesa.</td></tr>
+<tr><td><strong>Fast food</strong></td><td><strong>Guarda ora</strong> da siti di streaming di terze parti, senza attesa.</td><td>Qualcosa proprio in questo momento.</td></tr>
+</tbody></table>
+<p>Pensala come la cucina di un ristorante: dine in è il menu completo cucinato per te (più lento, migliore, più scelta), fast food è ciò che è subito al banco (veloce, ma menu limitato e qualità variabile).</p>
+<hr>
+<h2 id="2-dine-in-guardare-dalla-nostra-libreria-jellyfin-odyssey">2. Dine in: guardare dalla nostra libreria (Jellyfin / Odyssey)</h2>
+<h3 id="21-cosa-ottieni">2.1 Cosa ottieni</h3>
+<ul>
+<li>La nostra libreria di <strong>Film</strong> e <strong>Serie</strong>, memorizzata sui nostri server.</li>
+<li>Qualità piena e uniforme: tutto è standardizzato su **1080p, H.264, colori standard (SDR), file MP4 con file di sottotitoli esterni**. Anche se un film era in origine 4K o HDR, teniamo una versione che si riproduce ovunque, su ogni dispositivo, senza impostazioni speciali.</li>
+<li>La tua schermata principale mostra <strong>Continua a guardare</strong>, **Prossimo episodio<strong> (il prossimo episodio delle serie che segui), </strong>Ultimi film**, <strong>Ultime serie</strong> e <strong>I miei media</strong>.</li>
+<li>Il tuo avanzamento, i preferiti e le playlist sono salvati sul tuo account.</li>
+</ul>
+<h3 id="22-accedere">2.2 Accedere</h3>
+<ol>
+<li>Apri <strong>https://jellyfin.sardiniangale.org</strong>.</li>
+<li>Clicca il pulsante <strong>Keystone</strong>. Vieni mandato/a a <strong>https://keystone.starfed.org/</strong>, dove accedi con il tuo solito nome utente Starfed, la password e il codice dell'autenticatore, esattamente come per la chat.</li>
+<li>Vieni riportato/a su Jellyfin, autenticato/a.</li>
+</ol>
+<p>Importante: non c'è <strong>nessun modulo nome utente/password</strong> su Jellyfin per gli utenti normali, e non funzionerebbe comunque: l'accesso con password è spento e bloccato ai margini. Il tuo unico accesso è Keystone. Nelle app native (TV, telefono), usa invece <strong>Quick Connect</strong>, vedi sezione 5.</p>
+<h3 id="23-cosa-significa-qualit-qui-in-parole-semplici">2.3 Cosa significa "qualità" qui, in parole semplici</h3>
+<p>Memorizziamo una versione standardizzata di ogni titolo così il tuo dispositivo la riproduce direttamente (si chiama <strong>direct play</strong>). Il tuo dispositivo non deve convertire nulla, quindi la riproduzione parte veloce e appare uniforme. Nel raro caso in cui l'audio o il contenitore richiedano un confezionamento leggero (remux) o il suono debba essere convertito, è comunque consentito. La <strong>conversione video completa (transcoding) è spenta di proposito</strong>: invece di convertire lentamente un file durante la riproduzione, il server si rifiuta semplicemente di farlo, quindi se qualcosa non parte, avvisaci nella stanza di aiuto invece di aspettare un indicatore di caricamento.</p>
+<p>Sottotitoli: i file di sottotitoli esterni (SRT) sono supportati e possono essere cambiati nel lettore.</p>
+<h3 id="24-se-ti-trovi-in-australia">2.4 Se ti trovi in Australia</h3>
+<p>Se ti trovi in Australia, il nostro DNS ti manda automaticamente a una seconda copia della libreria che gira a <strong>Sydney</strong>, così il video parte più velocemente e usa meno del tuo limite di dati. Ha una cache locale dei titoli più popolari. Accedi allo stesso modo (Keystone) e vedi la stessa libreria. Non devi fare nulla; avviene automaticamente in base a dove ti trovi.</p>
+<hr>
+<h2 id="3-fast-food-guarda-ora-stream-di-terze-parti">3. Fast food: guarda ora (stream di terze parti)</h2>
+<p>Fast food è su <strong>https://watch.sardiniangale.org/fast/</strong> (il pulsante nella pagina di atterraggio dice "Enter the menu").</p>
+<h3 id="31-cos">3.1 Cos'è</h3>
+<p>Una pagina browser integrata che cerca in un catalogo di <strong>film e serie popolari</strong> (metadati da TMDB) e li riproduce tramite <strong>siti di streaming di terze parti</strong> (chiamati vidsrc e vixsrc). Nulla viene aggiunto alla nostra libreria e nulla viene scaricato sui nostri server; il video arriva da quei siti di terze parti direttamente al tuo schermo.</p>
+<h3 id="32-accedere">3.2 Accedere</h3>
+<p>La prima volta vieni mandato/a a <strong>Keystone</strong> (keystone.starfed.org) e accedi con il tuo nome utente Starfed, la password e il codice dell'autenticatore. La sessione dura <strong>30 giorni</strong> (un mese), poi accedi di nuovo. Dopo di che, "Enter the menu" entra direttamente.</p>
+<h3 id="33-avvisi-leggili-prima-della-tua-prima-visione-fast-food">3.3 Avvisi: leggili prima della tua prima visione fast food</h3>
+<ul>
+<li>**Non digitare mai la tua password, i dati di pagamento o il login Keystone nel lettore video o in qualsiasi pagina che apre.** Il lettore non te li chiederà mai legitimamente. L'unico posto in cui inserisci mai il tuo login Starfed è <strong>keystone.starfed.org</strong>. Anche la pagina del lettore mostra questo avviso a schermo.</li>
+<li><strong>Non installare nulla</strong> di cui le pagine del lettore parlano (niente "scarica questo lettore", niente estensioni del browser, niente app). Guardare avviene nella scheda del browser, non serve nient'altro.</li>
+<li>I siti di terze parti mostrano i <strong>loro annunci e i loro tracker</strong>. Non li controlliamo, non li verifichiamo e non li rimuoviamo. Se una pagina di un anuncio sembra sospetta, chiudi la scheda e avvisaci nella stanza di aiuto.</li>
+<li><strong>La selezione è limitata ai titoli popolari.</strong> Se non trovi qualcosa, probabilmente non è nel catalogo fast food. Usa Dine in (richiedilo in Seer) per qualsiasi altra cosa.</li>
+<li><strong>La qualità è incostante</strong>: alcuni titoli sono ottimi, altri sono sfocati o hanno l'audio sbagliato. C'è un indicatore di qualità e un selettore di Sorgente (siti mirror) nella barra degli strumenti del lettore se una sorgente è cattiva; prova un'altra sorgente.</li>
+<li>Lingua audio: l'audio predefinito è in italiano dove disponibile; l'**opzione di ultima istanza in nuova scheda (vixsrc)** ti permette di cambiare lingua audio (italiano/inglese). Apre in una <strong>nuova scheda di proposito</strong> e usala solo quando ti serve una traccia audio diversa.</li>
+<li>Il tuo <strong>Continua a guardare</strong> e la tua <strong>Lista</strong> sono salvati nel tuo browser, legati al tuo account Keystone. Cancellare i dati del sito del browser li cancella.</li>
+</ul>
+<h3 id="34-come-guardare-qualcosa">3.4 Come guardare qualcosa</h3>
+<ol>
+<li>Apri https://watch.sardiniangale.org e clicca <strong>Enter the menu</strong> (accedi con Keystone se richiesto).</li>
+<li>Sfoglia le righe della home oppure usa la <strong>ricerca</strong> per trovare un film o una serie.</li>
+<li>Clicca il titolo. Nella pagina del titolo vedi i dettagli e, per le serie, l'elenco di stagioni ed episodi.</li>
+<li>Premi <strong>play</strong>. Il video si carica nel lettore integrato (vidsrc di default).</li>
+<li>Nel lettore puoi: pausa/play, avanzamento, cambiare la <strong>qualità</strong>, cambiare <strong>Sorgente</strong> (mirror), andare in <strong>modalità teatro</strong> (nasconde la pagina intorno al video), andare a schermo intero e, con i telecomandi TV, usare indietro/avanti.</li>
+<li>C'è un interruttore di <strong>modalità compatibilità</strong> se il lettore si comporta male nel tuo browser; provalo se i controlli si sovrappongono o il video non parte.</li>
+<li>Per riprendere dopo: il titolo appare in <strong>Continua a guardare</strong> nella home e riprende da dove ti eri fermato/a.</li>
+<li>Per salvarlo: <strong>La mia lista</strong> (un pulsante più sui titoli). È memorizzata nel tuo browser per account.</li>
+<li>Sul telefono puoi <strong>Aggiungere alla schermata Home</strong>: la pagina si apre poi come un'app con l'icona di Odyssey.</li>
+</ol>
+<h3 id="35-se-il-lettore-non-collabora">3.5 Se il lettore non collabora</h3>
+<ul>
+<li>Prova il selettore di <strong>Sorgente</strong> (un altro mirror).</li>
+<li>Prova la <strong>modalità compatibilità</strong>.</li>
+<li>Ricarica la pagina. Se una ricerca mostra un errore invece dei risultati, premi <strong>Retry</strong> una volta; non continuare a ricaricare.</li>
+<li>Prova l'opzione di ultima istanza in nuova scheda solo per una traccia audio diversa.</li>
+<li>Se continua a non andare, controlla https://status.starfed.org/ e chiedi nella stanza di aiuto con il nome del titolo.</li>
+</ul>
+<hr>
+<h2 id="4-dine-in-vs-fast-food-confronto-rapido">4. Dine in vs fast food: confronto rapido</h2>
+<table>
+<thead><tr><th></th><th>Dine in (libreria Jellyfin)</th><th>Fast food (/fast/)</th></tr></thead>
+<tbody>
+<tr><td>Dove</td><td>https://jellyfin.sardiniangale.org</td><td>https://watch.sardiniangale.org/fast/</td></tr>
+<tr><td>Cosa guardi</td><td>La nostra libreria (Film, Serie)</td><td>Titoli popolari da siti di terze parti</td></tr>
+<tr><td>Tempo di attesa</td><td>Il titolo va prima richiesto (Seer) e aggiunto</td><td>Istantaneo</td></tr>
+<tr><td>Qualità</td><td>Versione standard 1080p uniforme</td><td>Incostante</td></tr>
+<tr><td>Annunci/tracker</td><td>Nessuno da parte nostra</td><td>I siti di terze parti mostrano i loro annunci/tracker</td></tr>
+<tr><td>Accesso</td><td>Keystone</td><td>Keystone (sessione di 30 giorni)</td></tr>
+<tr><td>Funziona su</td><td>Browser + molte app e TV (sezione 5)</td><td>Browser (anche app home del telefono)</td></tr>
+<tr><td>La tua cronologia</td><td>Salvata sul tuo account (lato server)</td><td>Salvata nel tuo browser (per account)</td></tr>
+<tr><td>Password nel lettore</td><td>N/D</td><td>Non inserirne mai, vedi avvisi</td></tr>
+</tbody></table>
+<p>Regola pratica: <strong>vuoi qualcosa di specifico e di buono? Dine in.</strong> <strong>Vuoi qualcosa subito e è un titolo popolare? Fast food.</strong></p>
+<hr>
+<h2 id="5-guardare-su-tv-telefono-o-computer-con-altre-app-client-jellyfin-esterni">5. Guardare su TV, telefono o computer con altre app (client Jellyfin esterni)</h2>
+<p>La libreria (Dine in) è un server <strong>Jellyfin</strong>, quindi puoi usare qualsiasi buona app Jellyfin, non solo il browser. Fast food funziona solo nella pagina browser; non esiste un'app per quello.</p>
+<h3 id="51-lunica-regola-accedi-con-quick-connect-o-sso-mai-con-una-password">5.1 L'unica regola: accedi con Quick Connect o SSO, mai con una password</h3>
+<p>Gli account normali <strong>non hanno una password</strong> sul nostro Jellyfin (l'accesso con password è disabilitato e bloccato). In un'app, accedi in uno di questi due modi:</p>
+<ul>
+<li><strong>Quick Connect</strong> (funziona in tutte le app di tipo ufficiale): l'app ti mostra un codice breve, e tu lo approvi da un browser già autenticato.</li>
+<li><strong>Pulsante SSO</strong> (se l'app lo ha): apre Keystone, accedi lì e l'app è autenticata.</li>
+</ul>
+<p>Se un'app offre solo una casella nome utente + password, non può farti accedere.</p>
+<h3 id="52-quick-connect-passo-dopo-passo">5.2 Quick Connect, passo dopo passo</h3>
+<ol>
+<li>Nell'app, scegli <strong>Aggiungi server</strong> (o "Connetti al server") e inserisci l'indirizzo: <strong>https://jellyfin.sardiniangale.org</strong></li>
+<li>Nella schermata di login dell'app, scegli <strong>Quick Connect</strong>. L'app mostra un codice (e a volte un QR code).</li>
+<li>Su un browser di computer o telefono, apri <strong>https://jellyfin.sardiniangale.org</strong> e accedi con il pulsante <strong>Keystone</strong>.</li>
+<li>In Jellyfin, apri il tuo <strong>menu utente (in alto a destra) -&gt; Quick Connect</strong> (chiamato anche "Autorizza Quick Connect"), inserisci il codice dell'app e approva.</li>
+<li>L'app è ora autenticata come il tuo account. Continua a guardare e impostazioni ti seguono.</li>
+</ol>
+<p>Se l'app ha invece un pulsante SSO/Keystone, usa quello: apre Keystone, accedi con nome utente + password + codice dell'autenticatore e torni nell'app, autenticato/a.</p>
+<h3 id="53-quale-app-su-quale-dispositivo">5.3 Quale app su quale dispositivo</h3>
+<table>
+<thead><tr><th>Dispositivo</th><th>App da usare</th><th>Accesso</th></tr></thead>
+<tbody>
+<tr><td>Qualsiasi computer, browser</td><td>Solo https://jellyfin.sardiniangale.org</td><td>Pulsante Keystone</td></tr>
+<tr><td>Telefono/tablet Android</td><td>Jellyfin (Google Play / F-Droid)</td><td>Quick Connect o SSO</td></tr>
+<tr><td>Android TV / Fire TV</td><td>Jellyfin per Android TV / Fire TV</td><td>Quick Connect o SSO</td></tr>
+<tr><td>iPhone / iPad</td><td>Swiftfin, oppure Infuse (a pagamento)</td><td>Quick Connect o SSO</td></tr>
+<tr><td>Apple TV</td><td>Swiftfin, oppure Infuse (a pagamento)</td><td>Quick Connect o SSO</td></tr>
+<tr><td>Computer Windows / macOS / Linux</td><td>Jellyfin Media Player (app desktop) o il browser</td><td>Quick Connect o SSO</td></tr>
+<tr><td>Kodi</td><td>Plugin Jellyfin per Kodi</td><td>Quick Connect o SSO</td></tr>
+</tbody></table>
+<p>Note:</p>
+<ul>
+<li>Testiamo di più il browser e le app ufficiali Jellyfin. Altre app (Swiftfin, Infuse, Kodi) funzionano generalmente perché supportano Quick Connect/SSO, ma non possiamo testarle tutte: se una si comporta male, chiedi nella stanza di aiuto e usa intanto il browser.</li>
+<li>Nell'app, punta a <strong>https://jellyfin.sardiniangale.org</strong> (non il portale watch, non Seer).</li>
+<li>Una volta autenticato/a, l'app mostra le stesse librerie Film e Serie, il tuo Continua a guardare e ti permette di scegliere sottotitoli e tracce audio nel lettore.</li>
+<li>Alcune app offrono download offline. Se offerte, le copie scaricate restano solo su quel dispositivo.</li>
+<li>Se un'app chiede un "nome" del server, va bene qualsiasi cosa, es. "Odyssey".</li>
+</ul>
+<h3 id="54-problemi-di-riproduzione-in-unapp">5.4 Problemi di riproduzione in un'app</h3>
+<p>Poiché la transcodifica video è disabilitata lato server (sezione 2.3), un titolo che non può essere riprodotto direttamente fallisce subito invece di bufferizzare all'infinito. Se un titolo fallisce in un'app: prova il browser, prova un'altra app, poi dicci quale titolo e quale app nella stanza di aiuto. Controlla anche https://status.starfed.org/.</p>
+<hr>
+<h2 id="6-richiedere-qualcosa-che-non-in-libreria-solo-un-puntatore">6. Richiedere qualcosa che non è in libreria (solo un puntatore)</h2>
+<p>Questa guida parla di guardare. Per far aggiungere un titolo alla libreria, usa <strong>Seer</strong> su <strong>https://seer.sardiniangale.org/</strong> (accedi tramite Jellyfin Quick Connect, stessa idea della sezione 5.2). Cerca il titolo, richiedilo e, una volta approvato e scaricato, appare in Jellyfin sotto Dine in.</p>
+<hr>
+<h2 id="7-la-privacy-in-un-paragrafo">7. La privacy in un paragrafo</h2>
+<p>Dine in (Jellyfin) tiene la tua visione sui nostri server: il tuo account, l'avanzamento e i file video restano da noi, e gli spettatori australiani vengono instradati sulla nostra copia di Sydney della stessa libreria. Fast food è diverso per costruzione: il video e il lettore vengono da siti di terze parti, che vedono il loro traffico e mostrano i loro annunci. Non ti chiederemo mai la password nel lettore e le uniche pagine di login che dovresti mai usare sono <strong>keystone.starfed.org</strong> (il tuo login Starfed) e le pagine dei servizi Starfed stessi.</p>
+<hr>
+<h2 id="8-ottenere-aiuto">8. Ottenere aiuto</h2>
+<ul>
+<li>Stanza di chat: <strong>#help:cadaxity.it</strong>, aprila su https://matrix.to/#/#help:cadaxity.it</li>
+<li>Email: <strong>info@starfed.org</strong></li>
+<li>Stato dei servizi: https://status.starfed.org/</li>
+</ul>
+<p>Dicci: quale opzione hai usato (Dine in o Fast food), il titolo esatto, quale dispositivo/app e cosa è successo. Uno screenshot aiuta (oscura qualsiasi cosa privata).</p>
+<hr>
+<h2 id="9-riferimento-rapido">9. Riferimento rapido</h2>
+<table>
+<thead><tr><th>Attività</th><th>Dove</th></tr></thead>
+<tbody>
+<tr><td>Porta d'ingresso (due modi per guardare)</td><td>https://watch.sardiniangale.org</td></tr>
+<tr><td>Guardare dalla nostra libreria (browser)</td><td>https://jellyfin.sardiniangale.org</td></tr>
+<tr><td>Guarda ora, stream di terze parti</td><td>https://watch.sardiniangale.org/fast/ (accesso Keystone)</td></tr>
+<tr><td>Richiedere un nuovo titolo</td><td>https://seer.sardiniangale.org/</td></tr>
+<tr><td>Accedere ovunque</td><td>Keystone su https://keystone.starfed.org/ (nome utente + password + codice autenticatore)</td></tr>
+<tr><td>Accedere da app TV/telefono</td><td>Server https://jellyfin.sardiniangale.org, poi Quick Connect o SSO</td></tr>
+<tr><td>Pagina di stato</td><td>https://status.starfed.org/</td></tr>
+<tr><td>Aiuto</td><td>info@starfed.org oppure #help:cadaxity.it (https://matrix.to/#/#help:cadaxity.it)</td></tr>
+</tbody></table>
+<hr>
+<h2 id="10-glossario-in-parole-semplici">10. Glossario (in parole semplici)</h2>
+<ul>
+<li><strong>Libreria</strong>: la nostra raccolta di film e serie sui nostri server.</li>
+<li><strong>Jellyfin</strong>: il software che serve la nostra libreria alle tue app. "Odyssey" è il nome/marchio della nostra pagina web Jellyfin.</li>
+<li><strong>Dine in</strong>: il nome della pagina di atterraggio per "richiedilo, poi guardalo dalla nostra libreria".</li>
+<li><strong>Fast food</strong>: il nome della pagina di atterraggio per "guarda ora da siti di terze parti".</li>
+<li><strong>Seer</strong>: il portale delle richieste dove chiedi che i titoli vengano aggiunti alla libreria.</li>
+<li><strong>Direct play</strong>: il tuo dispositivo riproduce il file così com'è, senza conversioni. Veloce e affidabile.</li>
+<li><strong>Transcodifica</strong>: il server che converte il video al volo. Spenta di proposito per i nostri utenti; vedi sezione 2.3.</li>
+<li><strong>Remux</strong>: riconfezionare il file in un contenitore diverso senza ricodificare il video. Economico, ancora consentito.</li>
+<li><strong>1080p H.264 SDR MP4 + SRT</strong>: il nostro formato di riproduzione standard: Full HD, video ovunque compatibile, colori standard, contenitore MP4, file di sottotitoli esterni.</li>
+<li><strong>Quick Connect</strong>: accesso per le app: l'app mostra un codice, tu lo approvi in un browser già autenticato. Nessuna password necessaria.</li>
+<li><strong>SSO</strong>: single sign-on tramite Keystone, lo stesso login che usi per la chat.</li>
+<li><strong>TMDB</strong>: il database di film che la pagina fast food usa per titoli, poster e descrizioni.</li>
+<li><strong>vidsrc / vixsrc</strong>: i siti di streaming di terze parti dietro fast food. vidsrc è integrato nella pagina; vixsrc apre in una nuova scheda ed è solo per cambiare lingua audio.</li>
+<li><strong>Embed / iframe</strong>: una pagina web mostrata dentro un'altra pagina. Il lettore fast food è una pagina di terze parti integrata.</li>
+<li><strong>Sorgente / mirror</strong>: una copia alternativa dello stesso stream di terze parti; cambiala se una è lenta o rotta.</li>
+<li><strong>Continua a guardare / La mia lista</strong>: i tuoi punti di ripresa e i titoli salvati nella pagina fast food (memorizzati nel tuo browser).</li>
+<li><strong>Aggiungi alla schermata Home (PWA)</strong>: fa aprire la pagina fast food come un'icona app sul tuo telefono.</li>
+<li><strong>POP (Sydney)</strong>: il nostro secondo server in Australia a cui gli spettatori australiani vengono instradati automaticamente per una riproduzione più veloce.</li>
+</ul>
+</article>
+</main>
+<footer class="site-footer">
+  Starfed Guides · <a href="mailto:info@starfed.org">info@starfed.org</a> ·
+  <a href="https://matrix.to/#/#help:cadaxity.it">#help:cadaxity.it</a> ·
+  <a href="https://status.starfed.org/">status.starfed.org</a><br>
+  <a href="https://starfed.uptimepage.dev?utm_source=status-badge&utm_medium=badge&utm_campaign=embed" target="_blank" rel="noopener"><img src="https://starfed.uptimepage.dev/api/public/v1/badge.svg" alt="Starfed Status" height="20" loading="lazy" decoding="async"></a>
+</footer>
+</body>
+</html>

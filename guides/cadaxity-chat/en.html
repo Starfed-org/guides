@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="constellation-dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadaxity Chat (Matrix) User Guide - Starfed Guides</title>
+<meta name="description" content="Starfed community guides, in plain language. Guide della community Starfed, in parole semplici.">
+<link rel="icon" href="../../assets/logo.png" type="image/png">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="../../index.html"><img src="../../assets/logo.png" alt="Starfed logo"><span>Starfed Guides</span></a>
+    <nav class="lang-switch"><a href="en.html" class="active">EN</a><a href="it.html">IT</a></nav>
+  </div>
+</header>
+<main class="container">
+<nav class="breadcrumb"><a href="../../index.html">Guides</a> &rsaquo; Cadaxity Chat (Matrix) User Guide</nav>
+<article class="guide">
+<h1>Cadaxity Chat (Matrix) User Guide</h1>
+<nav class="toc"><strong>Contents</strong><ul>
+<li><a href="#1-quick-start">1. Quick start</a></li>
+<li><a href="#2-what-you-are-using-chat-homeserver-and-client">2. What you are using: chat, homeserver, and client</a></li>
+<li><a href="#3-your-account-and-how-logging-in-works">3. Your account and how logging in works</a></li>
+<li><a href="#4-all-the-addresses-and-what-each-one-is-for">4. All the addresses, and what each one is for</a></li>
+<li><a href="#5-using-the-chat-the-element-interface">5. Using the chat (the Element interface)</a></li>
+<li><a href="#6-calls-and-video-meetings">6. Calls and video meetings</a></li>
+<li><a href="#7-federation-chatting-with-people-on-other-servers">7. Federation: chatting with people on other servers</a></li>
+<li><a href="#8-the-irc-bridge-heisenbridge">8. The IRC bridge (Heisenbridge)</a></li>
+<li><a href="#9-encryption-and-keeping-your-history-safe">9. Encryption and keeping your history safe</a></li>
+<li><a href="#10-your-data-where-it-lives-backups-and-what-leaves-our-hands">10. Your data: where it lives, backups, and what leaves our hands</a></li>
+<li><a href="#11-staying-safe-moderation-reporting-and-blocking">11. Staying safe: moderation, reporting, and blocking</a></li>
+<li><a href="#12-getting-help">12. Getting help</a></li>
+<li><a href="#13-quick-reference">13. Quick reference</a></li>
+<li><a href="#14-glossary-plain-language">14. Glossary (plain language)</a></li>
+</ul></nav>
+<p>Welcome to Cadaxity Chat, the Starfed community chat. This guide explains, in plain language, how to use the chat: how to log in, how to use the app, how to make calls, how to connect to IRC, and who controls which data.</p>
+<p>No technical background is needed to read this. If anything is unclear, ask us: email <strong>info@starfed.org</strong> or join the help room at <strong>https://matrix.to/#/#help:cadaxity.it</strong> (that link opens the room in your browser).</p>
+<p>Quick links:</p>
+<table>
+<thead><tr><th>What</th><th>Address</th></tr></thead>
+<tbody>
+<tr><td>Chat in your web browser</td><td>https://chat.cadaxity.it</td></tr>
+<tr><td>Log in / account management (Keystone)</td><td>https://keystone.starfed.org/</td></tr>
+<tr><td>Help room</td><td>https://matrix.to/#/#help:cadaxity.it</td></tr>
+<tr><td>Help by email</td><td>info@starfed.org</td></tr>
+<tr><td>Service status page</td><td>https://status.starfed.org/</td></tr>
+</tbody></table>
+<hr>
+<h2 id="1-quick-start">1. Quick start</h2>
+<ol>
+<li>Open <strong>https://chat.cadaxity.it</strong> in your web browser.</li>
+<li>You are automatically sent to <strong>Keystone</strong> (our single sign-on page at keystone.starfed.org). Log in with your usual Starfed username, password, and the one-time code from your authenticator app (TOTP).</li>
+<li>You are sent back to the chat, logged in. The very first time you log in, your chat account is created for you automatically. There is nothing else to set up and no new password to invent.</li>
+</ol>
+<p>On a phone, install <strong>Element X</strong> from the App Store or Play Store, choose "Sign in with SSO", type <code>cadaxity.it</code> as the homeserver, and log in through Keystone in the browser that opens. Details are in section 3.</p>
+<hr>
+<h2 id="2-what-you-are-using-chat-homeserver-and-client">2. What you are using: chat, homeserver, and client</h2>
+<p>Three words come up a lot. Here is what they mean:</p>
+<ul>
+<li><strong>Chat / the service</strong>: the whole thing you use to talk with people.</li>
+<li><strong>Homeserver</strong>: the server your account lives on. It stores your profile, your contacts, the rooms hosted on it, message history for our server, and uploaded files. Our homeserver is called <strong>cadaxity.it</strong>, and the software running it is called Synapse. Its technical address, which apps use to talk to it, is <strong>https://matrix.cadaxity.it</strong>.</li>
+<li><strong>Client</strong>: the app you use to talk to the homeserver. A client can be a website, a phone app, or a desktop program. The one we recommend and configure is <strong>Element</strong> (Element Web in the browser, Element X on phones).</li>
+</ul>
+<p>An analogy: the homeserver is like the post office that holds your mailbox, and the client is like the mail app on your phone. Your address is tied to the post office (the homeserver), not to the app. Our post office is <code>cadaxity.it</code>, so your chat address looks like <code>@yourname:cadaxity.it</code>.</p>
+<p>The chat protocol is called <strong>Matrix</strong>. "Matrix" is the rules that let all the different servers and apps talk to each other, the same way email servers all follow common rules.</p>
+<hr>
+<h2 id="3-your-account-and-how-logging-in-works">3. Your account and how logging in works</h2>
+<h3 id="31-one-login-for-everything-keystone-sso">3.1 One login for everything: Keystone SSO</h3>
+<p>Cadaxity Chat does not have its own passwords. Instead it uses <strong>Keystone</strong>, Starfed's single sign-on (SSO) system, at <strong>https://keystone.starfed.org/</strong>. When you log in to Keystone with your Starfed username, password, and authenticator code, you are also logged in to chat.</p>
+<ul>
+<li>Your chat account is created **automatically on your first successful Keystone login**. There is no registration form, no "sign up" button, and no separate Matrix password.</li>
+<li>Your chat address is <code>@&lt;your Keystone username&gt;:cadaxity.it</code>. If your Keystone username is <code>exampleuser</code>, your chat address is <code>@exampleuser:cadaxity.it</code>.</li>
+<li>If your Keystone account is disabled, your chat access stops with it. Your username cannot be changed (see the Keystone guide), so your chat address stays the same for the life of your account.</li>
+</ul>
+<h3 id="32-logging-in-on-the-web-element-web">3.2 Logging in on the web (Element Web)</h3>
+<ol>
+<li>Go to <strong>https://chat.cadaxity.it</strong>.</li>
+<li>The site immediately redirects you to Keystone. (This is normal; the chat site is preconfigured to sign you in through Keystone automatically.)</li>
+<li>Enter your Starfed username and password, then your authenticator (TOTP) code.</li>
+<li>Keystone sends you back to the chat, logged in. The web app is branded "Starfed Chat" and is preconfigured for our server, so you do not need to type any server address.</li>
+</ol>
+<h3 id="33-logging-in-on-a-phone-element-x-ios-or-android">3.3 Logging in on a phone (Element X, iOS or Android)</h3>
+<ol>
+<li>Install <strong>Element X</strong> from the App Store or Google Play.</li>
+<li>On the welcome screen, choose <strong>"Sign in with SSO"</strong> (also called "Continue with single sign-on").</li>
+<li>When asked for the homeserver, type <strong><code>cadaxity.it</code></strong> (or the full address <code>https://matrix.cadaxity.it</code>). The app finds our server automatically.</li>
+<li>A browser opens at Keystone. Log in with your Starfed username, password, and authenticator code.</li>
+<li>Return to the app. You are logged in, and your account <code>@&lt;username&gt;:cadaxity.it</code> is created if this is your first login.</li>
+</ol>
+<h3 id="34-logging-in-with-other-clients-the-important-rule">3.4 Logging in with other clients: the important rule</h3>
+<p>You are not locked to Element. Any Matrix client can be used <strong>as long as it supports OIDC login</strong>. OIDC (OpenID Connect) is the technical name for the "Sign in with SSO" flow described above; many apps show it as an "SSO", "Continue with...", or "Log in with single sign-on" button.</p>
+<p>What to check before installing or configuring a client:</p>
+<ul>
+<li>The client must offer an <strong>OIDC / SSO login option</strong> that lets you pick an identity provider. On our server the provider is named <strong>Keystone</strong>.</li>
+<li>When the client asks for a homeserver, enter <strong><code>cadaxity.it</code></strong> or <strong><code>https://matrix.cadaxity.it</code></strong>.</li>
+<li>If the client **only offers a username and password form, it cannot log you in**. This is not a bug and there is no password to find: accounts on cadaxity.it are created through Keystone and have no local Matrix password. Registration is also turned off, so "create account" screens in such apps will not work either.</li>
+<li>The clients we support and test are <strong>Element Web</strong> (browser) and <strong>Element X</strong> (phones). Other clients with OIDC support may work, but they are not tested by us; ask in the help room before relying on one.</li>
+</ul>
+<h3 id="35-a-warning-about-callcadaxityit">3.5 A warning about call.cadaxity.it</h3>
+<p><strong>https://call.cadaxity.it</strong> is not a chat login page. It is the backend that powers the call interface inside Element. If you open it directly in a browser, it will ask for a Matrix password, and that login is <strong>not supported</strong>. Always start calls from the call button inside a room in Element (see section 6). Do not bookmark it as a way to "log in to chat".</p>
+<h3 id="36-sessions-and-devices">3.6 Sessions and devices</h3>
+<p>Every login creates a session (sometimes shown as a "device"). To see where you are logged in:</p>
+<ul>
+<li>Element Web: <strong>Settings -&gt; Sessions</strong> (or "Security &amp; Privacy").</li>
+<li>Element X: <strong>Settings -&gt; Sessions</strong>.</li>
+</ul>
+<p>You can sign out any session remotely from there. If you lose a phone, sign out its session immediately, then tell us in the help room or by email.</p>
+<p>An <strong>access token</strong> is a long secret string that acts like a password for apps and admin tools. You can find yours in Element under <strong>Settings -&gt; Help &amp; About -&gt; Advanced -&gt; Access token</strong>. Never share it with anyone, never paste it into chat, and never enter it into a website you do not trust. We will never ask you for it.</p>
+<hr>
+<h2 id="4-all-the-addresses-and-what-each-one-is-for">4. All the addresses, and what each one is for</h2>
+<table>
+<thead><tr><th>Address</th><th>What it is</th><th>Who uses it</th></tr></thead>
+<tbody>
+<tr><td>https://chat.cadaxity.it</td><td>The chat web app (Element Web, branded Starfed Chat)</td><td>Everyone</td></tr>
+<tr><td>https://matrix.cadaxity.it</td><td>The homeserver itself: the technical API clients use, and the federation endpoint other servers use to reach us</td><td>Apps, other servers</td></tr>
+<tr><td>cadaxity.it</td><td>The "server name"; your address suffix, and the discovery page that tells apps where matrix.cadaxity.it is</td><td>Everyone (typed into apps)</td></tr>
+<tr><td>https://call.cadaxity.it</td><td>Call interface backend used inside Element rooms. Not a login page</td><td>Element, automatically</td></tr>
+<tr><td>https://rtc.cadaxity.it</td><td>The call media server (LiveKit) that carries group call audio and video</td><td>Call clients, automatically</td></tr>
+<tr><td>turn.cadaxity.it</td><td>The relay (TURN server) that helps one-to-one calls connect when a direct connection is blocked</td><td>Call clients, automatically</td></tr>
+<tr><td>https://keystone.starfed.org/</td><td>Keystone, the single sign-on page where you actually type your username and password</td><td>Everyone</td></tr>
+</tbody></table>
+<p>You only ever need to remember <strong>chat.cadaxity.it</strong> (to chat) and <strong>cadaxity.it</strong> (to type into a mobile app). Everything else happens automatically.</p>
+<hr>
+<h2 id="5-using-the-chat-the-element-interface">5. Using the chat (the Element interface)</h2>
+<p>This section describes the web app at chat.cadaxity.it. Element X on a phone has the same concepts with a slightly different layout.</p>
+<h3 id="51-the-layout">5.1 The layout</h3>
+<ul>
+<li><strong>Far left, the space bar</strong>: icons for your spaces (groups of rooms, like workspaces). "Home" shows everything.</li>
+<li><strong>Next column, the room list</strong>: all your rooms and direct messages, with unread badges.</li>
+<li><strong>Top of the room list</strong>: a search field to find rooms, people, and messages.</li>
+<li><strong>Main area</strong>: the room you have open, with the message history and the message box at the bottom.</li>
+<li><strong>Room header (top of the main area)</strong>: the room name, buttons for voice and video calls, threads, room info, and notification settings.</li>
+</ul>
+<h3 id="52-rooms-and-direct-messages">5.2 Rooms and direct messages</h3>
+<ul>
+<li>A <strong>room</strong> is a group chat with a name, like <code>#general</code>.</li>
+<li>A <strong>direct message (DM)</strong> is a private conversation with one or more specific people. You start one from the "People" section: search for the person's full address, e.g. <code>@friend:matrix.org</code>, and start a chat.</li>
+<li>Rooms and DMs appear in the same list. DMs usually show the other person's display name.</li>
+</ul>
+<h3 id="53-creating-a-room">5.3 Creating a room</h3>
+<ol>
+<li>Click the <strong>+</strong> next to "Rooms" (or "Home"), then "Create room".</li>
+<li>Give it a name and optionally a topic (a one-line description).</li>
+<li>Choose <strong>Public</strong> (listed in the room directory, anyone can join) or <strong>Private</strong> (invite only).</li>
+<li>Encryption: see section 9. The default is <strong>off</strong>. Turn it on only for sensitive private rooms that will never be bridged to IRC.</li>
+<li>Invite people by their full Matrix address.</li>
+</ol>
+<h3 id="54-inviting-people">5.4 Inviting people</h3>
+<ul>
+<li>Inside a room, use <strong>Add people</strong> / the invite button, or click the member count in the room header.</li>
+<li>You can invite anyone on any Matrix server by their full address: <code>@name:their-server.example</code>. Federation (section 7) makes this work.</li>
+<li>For a public room, you can also share the room link or its address <code>#room:cadaxity.it</code>.</li>
+<li>To invite someone who is not on chat yet: they first need a Starfed/Keystone account. Send them the invite to https://keystone.starfed.org/ and tell them to log in once at https://chat.cadaxity.it; their chat account is then created and they can join your room.</li>
+</ul>
+<h3 id="55-everyday-message-features">5.5 Everyday message features</h3>
+<ul>
+<li><strong>Send</strong>: type in the box at the bottom and press Enter. Shift+Enter makes a new line.</li>
+<li><strong>Attachments</strong>: the paperclip button (or drag and drop) sends files, images, and videos. Images up to about 32 megapixels are accepted.</li>
+<li><strong>Emoji</strong>: the smiley button, or type <code>:smile:</code> style shortcodes.</li>
+<li><strong>Reactions</strong>: hover over a message and click the smiley to react.</li>
+<li><strong>Reply</strong>: hover over a message and choose reply; the message quotes yours.</li>
+<li><strong>Threads</strong>: use "Reply in thread" to start a side conversation that does not clutter the main room. The room header has a threads button to see all threads.</li>
+<li><strong>Edit</strong>: you can edit your own recent messages (the three-dot menu).</li>
+<li><strong>Delete</strong>: the three-dot menu also lets you remove your own messages.</li>
+<li><strong>Pin</strong>: room moderators can pin important messages; pinned messages are listed in the room info.</li>
+<li><strong>Formatting</strong>: <code>*italic*</code>, <code>**bold**</code>, `<code> </code>code<code> </code>`, and links are supported. Pasting a link may show a preview of the page (see section 10 for what that means for privacy).</li>
+</ul>
+<h3 id="56-search">5.6 Search</h3>
+<p>Use the search field at the top of the room list to search across your rooms and messages. Inside a room, the magnifier in the room header searches just that room.</p>
+<h3 id="57-notifications">5.7 Notifications</h3>
+<ul>
+<li>The bell icon in the room header lets you choose per room: all messages, mentions only (<code>@yourname</code>), or none.</li>
+<li>Default notification settings are in <strong>Settings -&gt; Notifications</strong>.</li>
+<li>On your phone, allow notifications in the phone's system settings for Element X.</li>
+</ul>
+<h3 id="58-your-profile-and-settings">5.8 Your profile and settings</h3>
+<ul>
+<li>Click your avatar (top left) to set your <strong>display name</strong> and **profile picture**. Other users see these. Your address <code>@you:cadaxity.it</code> stays the same.</li>
+<li><strong>Settings -&gt; Preferences</strong>: theme (light/dark), language, composer options, and more.</li>
+<li>Note: the chat site is preconfigured. You cannot switch it to a different server from inside the web app (custom server URLs are disabled on purpose), and guest access is disabled (see section 6.6).</li>
+</ul>
+<h3 id="59-security-and-privacy-settings">5.9 Security and privacy settings</h3>
+<ul>
+<li><strong>Settings -&gt; Security &amp; Privacy</strong>: here you find your list of sessions (logged-in devices), the option to set up a <strong>recovery key</strong> (strongly recommended, see section 9), and encryption verification tools.</li>
+<li>Verify important contacts: open a DM with someone, open their profile, and use "Verify" to compare emoji/keys, so you know you are really talking to them in encrypted rooms.</li>
+</ul>
+<h3 id="510-spaces">5.10 Spaces</h3>
+<p>A <strong>space</strong> is a collection of rooms, like a folder or a server in other chat apps. Starfed has a community space; you can create your own spaces to group rooms, and join public spaces. Use the space bar on the far left to switch.</p>
+<hr>
+<h2 id="6-calls-and-video-meetings">6. Calls and video meetings</h2>
+<p>There are <strong>two kinds of calls</strong> on cadaxity.it. You usually do not need to choose; Element picks automatically. But it helps to know the difference when troubleshooting.</p>
+<h3 id="61-the-two-types-of-calls-in-plain-terms">6.1 The two types of calls, in plain terms</h3>
+<ol>
+<li><strong>Legacy calls (mostly one-to-one)</strong>. A classic WebRTC call. Your device tries to connect directly to the other person's device. If your networks allow it, the audio/video flows directly between you, which is the fastest and most private option. If a direct connection is blocked (strict Wi-Fi, corporate firewalls, some mobile networks), the media is relayed through our <strong>TURN server</strong> at <code>turn.cadaxity.it</code> (port 3478, UDP and TCP, with relay ports 49152 to 49199 UDP). A relayed call still works, it just uses our server's bandwidth and may be slightly less smooth.</li>
+<li><strong>MatrixRTC group calls ("Matrix calls")</strong>. The modern call system used for group calls and by current Element apps. When you start a call in a room, Element loads the <strong>Element Call</strong> interface from <code>https://call.cadaxity.it</code>, and the actual audio/video is carried by our own <strong>LiveKit</strong> server at <code>https://rtc.cadaxity.it</code>. A LiveKit server is an "SFU": it mixes everyone's audio and video and sends each participant a personalized stream, which is what makes group calls with many people work smoothly. Your login is authorized automatically with your existing Keystone session through a component called lk-jwt; there is no separate password. If the direct media path is blocked, LiveKit falls back to our TURN server.</li>
+</ol>
+<p>In short: one-to-one calls usually go direct or through TURN, and group calls go through Element Call plus our LiveKit server. Both are end-to-end encrypted when the room is encrypted; for unencrypted rooms the call is encrypted between you and the servers involved, but not end-to-end.</p>
+<h3 id="62-starting-a-call">6.2 Starting a call</h3>
+<ol>
+<li>Open a room or DM.</li>
+<li>Click the <strong>phone icon (voice call)</strong> or <strong>camera icon (video call)</strong> in the room header.</li>
+<li>Element may ask which call type to use; the default (Element Call / MatrixRTC) is recommended for group calls. For a one-to-one call either works.</li>
+<li>Allow <strong>microphone and camera</strong> when your browser or phone asks. You can click the icons in the address bar to double-check.</li>
+<li>Others in the room see the call and can join with one click. You can also copy the call link and send it to people in the room.</li>
+</ol>
+<h3 id="63-inside-a-call">6.3 Inside a call</h3>
+<p>Buttons for: mute/unmute, camera on/off, screen share, raise hand, reactions, participant list, and hang up. On phones, Element X has the same controls. Audio and video quality adapt to your connection automatically.</p>
+<h3 id="64-how-your-call-travels-and-what-we-run">6.4 How your call travels (and what we run)</h3>
+<ul>
+<li>Element Call interface: <code>https://call.cadaxity.it</code> (loaded inside Element).</li>
+<li>Media server: LiveKit at <code>https://rtc.cadaxity.it</code> (health check at <code>/healthz</code>). Media uses UDP ports 50000 to 50050, with TCP port 7881 as a fallback.</li>
+<li>Relay for blocked networks: TURN at <code>turn.cadaxity.it:3478</code> (UDP and TCP).</li>
+<li>Your call is tied to your chat account; only chat users can join calls in our rooms.</li>
+</ul>
+<h3 id="65-troubleshooting-calls">6.5 Troubleshooting calls</h3>
+<ul>
+<li>Chat works but calls do not? In most cases the network is blocking the call traffic (some hotel, office, or school Wi-Fi blocks the UDP ports calls use). Try a different network, your phone's mobile data, or a VPN.</li>
+<li>Note: TURN over TLS (port 5349) is not enabled yet, so very restrictive networks that block all UDP may fail. This is a known limitation.</li>
+<li>Check that the browser has microphone/camera permission, and that no other app is using the microphone.</li>
+<li>Reload the page and rejoin the call; if a call gets stuck with "ghost" participants, leave and start a fresh call.</li>
+<li>If calls fail for everyone, check https://status.starfed.org/ and ask in the help room.</li>
+</ul>
+<h3 id="66-guests">6.6 Guests</h3>
+<p>Guest access is currently <strong>disabled</strong>: everyone in a call (and in our rooms generally) needs a cadaxity.it account, which means a Starfed/Keystone login. If you need to include an outsider in a meeting, ask in the help room; the admins can advise on the current options.</p>
+<hr>
+<h2 id="7-federation-chatting-with-people-on-other-servers">7. Federation: chatting with people on other servers</h2>
+<h3 id="71-what-federation-is">7.1 What federation is</h3>
+<p>Our server, cadaxity.it, is connected openly to the rest of the Matrix network. <strong>Federation</strong> means servers talk to each other over the internet so that users on different servers can chat, just like you can email someone on a different email provider. Other servers include big public ones like matrix.org, and servers run by other communities, companies, and individuals.</p>
+<p>Your address <code>@you:cadaxity.it</code> works anywhere in the Matrix network, the same way an email address works across providers.</p>
+<h3 id="72-what-this-means-in-practice">7.2 What this means in practice</h3>
+<ul>
+<li>You can chat one-to-one with anyone on any Matrix server by searching their full address, e.g. <code>@someone:matrix.org</code>.</li>
+<li>You can join rooms hosted on other servers, and people on other servers can join public rooms hosted on cadaxity.it.</li>
+<li>Our public room directory is limited to rooms on cadaxity.it (the web app is configured to list only our server), but rooms on other servers are still reachable if you have their link or address.</li>
+<li>Profile lookup over federation is allowed, so you can find and see the profiles of users on other servers.</li>
+<li>Technical detail, in case an app asks: our "well-known" discovery page at <code>https://cadaxity.it/.well-known/matrix/server</code> points other servers to <code>matrix.cadaxity.it:443</code>.</li>
+</ul>
+<h3 id="73-what-we-control-and-what-we-do-not">7.3 What we control, and what we do not</h3>
+<p>This is important to understand. In short: for traffic that stays inside our homeserver we are responsible for your data; outside of our homeserver, we do not control data and messages once they are sent to other homeservers.</p>
+<p><strong>We control only our own homeserver.</strong> On cadaxity.it we can manage accounts, remove content from our server, suspend abusive accounts, and block abusive remote servers. Your account, your login, the rooms hosted on cadaxity.it, and files uploaded to our server are stored on our machines and backed up nightly (see section 10).</p>
+<p><strong>Once a message leaves our server, we no longer control it.</strong> Concretely:</p>
+<ul>
+<li>Any message you send into a room that has members on other servers is copied to those servers. Their admins can read, log, moderate, retain, or delete their copies according to their own rules. We cannot reach into their servers to remove anything.</li>
+<li>Public rooms are, as the name says, public: anyone on the internet can read them, including search engines and archive services.</li>
+<li>Rooms bridged to IRC (section 8) are copied onto IRC networks, whose operators and channel owners may keep logs. Assume IRC channels are fully public.</li>
+<li>Deleting a message sends a "redaction" to servers that received it, and well-behaved servers remove it. But we cannot guarantee removal of copies that were already cached, backed up, screenshotted, or quoted by someone.</li>
+<li>Link previews: when you paste a URL in a room, our server fetches that page to generate the preview. The website you link to will see a request from our server (they see an IP address of our infrastructure, not your chat address, but the site can log the request).</li>
+</ul>
+<p><strong>Practical rules that follow from this:</strong> treat anything you post in a public, federated, or IRC-bridged room as permanently public. For sensitive conversations, use a private room with encryption turned on (section 9) and only invite people you trust. Never share passwords, keys, or personal documents in chat at all; chat is not a secrets vault.</p>
+<hr>
+<h2 id="8-the-irc-bridge-heisenbridge">8. The IRC bridge (Heisenbridge)</h2>
+<p>The chat can connect to <strong>IRC</strong>, the older chat protocol still used by many open-source communities (for example Libera.Chat at <code>irc.libera.chat</code>). The bridge is a bot called <strong>Heisenbridge</strong>, with the address <strong>@heisenbridge:cadaxity.it</strong>.</p>
+<p>Key thing to understand: this is a <strong>personal bouncer</strong>, not a shared relay. Every user gets their own IRC connection and their own IRC nickname. There is no shared "cadaxity bot" that relays channels for everyone; what you connect to is yours.</p>
+<h3 id="81-setting-up-your-irc-connection">8.1 Setting up your IRC connection</h3>
+<ol>
+<li>In the chat, start a <strong>direct message with @heisenbridge:cadaxity.it</strong> (search for the address in the People section).</li>
+<li>Send <code>help</code> to see the full command list for your version.</li>
+<li>Add a network, for example Libera.Chat: <pre><code>ADDNETWORK libera
+ADDSERVER libera irc.libera.chat 6697 --tls
+OPEN libera
+CONNECT</code></pre></li>
+<li>Join a channel: <code>JOIN #your-channel</code>.</li>
+<li>To log into your IRC nickname (NickServ) or use SASL, open the network room the bridge creates and follow its instructions there. Your IRC credentials are stored in <strong>your own Matrix account data</strong>, not in the server configuration, and they are included in the nightly backup of your account data.</li>
+</ol>
+<h3 id="82-bridging-a-matrix-room-to-an-irc-channel">8.2 Bridging a Matrix room to an IRC channel</h3>
+<ol>
+<li>Make sure the Matrix room is <strong>not encrypted</strong> (see 8.3).</li>
+<li>Invite <strong>@heisenbridge:cadaxity.it</strong> into the room.</li>
+<li>From the bridge's network room, use the <code>PLUMB</code> command (send <code>help</code> in the bridge room for the exact syntax) to connect the Matrix room to an IRC channel.</li>
+<li>Messages then flow both ways: what you type in the Matrix room appears in the IRC channel, and IRC messages appear in the Matrix room. IRC users show up in the Matrix room with bridged names.</li>
+</ol>
+<p>There is also an optional shared room <code>#irc:cadaxity.it</code> for coordinated bridging; it must stay unencrypted as well.</p>
+<h3 id="83-the-encryption-rule-for-bridged-rooms">8.3 The encryption rule for bridged rooms</h3>
+<p>IRC has no end-to-end encryption, so the bridge cannot read encrypted rooms. <strong>Any room connected to IRC must be unencrypted.</strong> Since room encryption is off by default on our server, a normal new room is fine; just never enable encryption on a room you plumb to IRC. Private rooms that are only on Matrix can be encrypted normally (section 9).</p>
+<h3 id="84-notes">8.4 Notes</h3>
+<ul>
+<li>The bridge owner is the admin account <code>@admin:cadaxity.it</code>; server admins authorize users and manage the bridge's control room. As a user you do not need to do anything there.</li>
+<li>If you remove a network or disconnect, your IRC nick may stay "in use" on the IRC network for a short while; reconnect with <code>CONNECT</code> in the network room.</li>
+</ul>
+<hr>
+<h2 id="9-encryption-and-keeping-your-history-safe">9. Encryption and keeping your history safe</h2>
+<h3 id="91-what-end-to-end-encryption-e2ee-means">9.1 What end-to-end encryption (E2EE) means</h3>
+<p>In an encrypted room, messages are scrambled on your device and only unscrambled on the devices of the room members. <strong>The server cannot read encrypted rooms.</strong> It stores and forwards the scrambled text, nothing more.</p>
+<h3 id="92-how-cadaxityit-is-set-up">9.2 How cadaxity.it is set up</h3>
+<ul>
+<li>Room encryption is <strong>off by default</strong> on our server. This is deliberate: it is what allows the IRC bridge to read the rooms you connect, and it keeps things simple for casual rooms. The tradeoff is that unencrypted rooms are stored in readable form on our server (server admins can technically read them, the same way a post office can open unsealed letters).</li>
+<li>You can <strong>enable encryption manually</strong> when creating a private room, or in an existing room's settings (if the room has no IRC bridge attached).</li>
+<li>For sensitive one-to-one chats, always use encryption.</li>
+</ul>
+<h3 id="93-the-recovery-key-do-not-lose-it">9.3 The recovery key: do not lose it</h3>
+<p>When you enable encryption, Element offers a <strong>recovery key</strong> (also called a security key). It is the only way to get back your encrypted message history on a new device or after logging out everywhere. The server cannot recover encrypted history for you.</p>
+<ul>
+<li>Save the recovery key somewhere safe (a password manager, or printed and stored securely). Do not paste it into chat.</li>
+<li>In Element: <strong>Settings -&gt; Security &amp; Privacy</strong> shows your recovery status and lets you reset it if needed.</li>
+<li>When a new device logs in, "verify" it from an already trusted device so encrypted rooms work there too.</li>
+</ul>
+<hr>
+<h2 id="10-your-data-where-it-lives-backups-and-what-leaves-our-hands">10. Your data: where it lives, backups, and what leaves our hands</h2>
+<h3 id="101-what-stays-on-our-servers">10.1 What stays on our servers</h3>
+<ul>
+<li>Your account (<code>@you:cadaxity.it</code>), profile, and login (via Keystone).</li>
+<li>Rooms hosted on cadaxity.it, their message history (in unencrypted form unless the room is encrypted), and uploaded files/media.</li>
+<li>Your settings and, for the IRC bridge, your per-user IRC configuration.</li>
+</ul>
+<h3 id="102-backups">10.2 Backups</h3>
+<ul>
+<li>Every night at <strong>02:47 UTC</strong> we take a full database dump of the chat server plus a mirror of the media/files, and store them in encrypted S3-compatible storage (the <code>kluster</code> bucket). Database backups are kept for <strong>14 days</strong>; media is kept as a mirror.</li>
+<li>If the server is ever rebuilt from scratch, the backups are restored automatically.</li>
+<li>If you accidentally delete something important on our server, ask quickly in the help room or by email: the sooner we know, the more likely a recent nightly backup can help.</li>
+</ul>
+<h3 id="103-what-leaves-our-hands-summary">10.3 What leaves our hands (summary)</h3>
+<p>Everything described in section 7.3 and 8: federated messages, public rooms, IRC-bridged rooms, and link previews. Remember the rule: <strong>internal chat on our server is ours to protect and back up; anything that travels to another server, network, or website is outside our control from that point on.</strong></p>
+<p>Also note: other participants can always screenshot, forward, or copy messages. Encryption protects against servers and outsiders reading the room, not against the people you invited into it.</p>
+<h3 id="104-a-fresh-start">10.4 A fresh start</h3>
+<p>Cadaxity Chat started with a <strong>completely fresh database</strong>. Nothing was imported from the old sardiniangale.org server: no old accounts, rooms, history, or files. Your account here is new even if you used the old server under the same nickname.</p>
+<hr>
+<h2 id="11-staying-safe-moderation-reporting-and-blocking">11. Staying safe: moderation, reporting, and blocking</h2>
+<ul>
+<li><strong>In a room</strong>: the room's moderators are listed in the room info (member list shows roles). Use the three-dot menu on a message to <strong>report</strong> it. The report goes to the room's moderators and to the private <code>#moderation:cadaxity.it</code> room.</li>
+<li><strong>Blocking and muting</strong>: you can ignore a user from their profile or from a message's menu.</li>
+<li><strong>Server-level problems</strong> (spam accounts, abuse, broken federation): the server admins are <code>@sardiniangale:cadaxity.it</code>, <code>@ludosir:cadaxity.it</code>, and <code>@dynobytes:cadaxity.it</code>. You can also email <strong>info@starfed.org</strong>.</li>
+<li>Admins can suspend accounts, delete content from our server, and block abusive remote servers.</li>
+<li>Be careful with links and files from strangers: do not open unexpected executables, and do not enter your Keystone password on any page that is not <code>keystone.starfed.org</code>. Phishing is the most common way accounts get stolen. Our login page is always under starfed.org; the chat is always under cadaxity.it.</li>
+</ul>
+<hr>
+<h2 id="12-getting-help">12. Getting help</h2>
+<ul>
+<li><strong>Help room</strong>: <code>#help:cadaxity.it</code>, open it at <strong>https://matrix.to/#/#help:cadaxity.it</strong> (opens the chat in your browser; log in with Keystone first if needed).</li>
+<li><strong>Email</strong>: <strong>info@starfed.org</strong>.</li>
+<li>When asking for help, include: your Matrix address (<code>@you:cadaxity.it</code>), which app and device you are using (browser, Element X on Android/iOS, etc.), what you tried, what happened instead, the approximate time, and a screenshot if possible (blur anything sensitive). The more detail, the faster we can help.</li>
+<li>For outages, check <strong>https://status.starfed.org/</strong> first.</li>
+</ul>
+<hr>
+<h2 id="13-quick-reference">13. Quick reference</h2>
+<table>
+<thead><tr><th>Task</th><th>How</th></tr></thead>
+<tbody>
+<tr><td>Open chat in a browser</td><td>https://chat.cadaxity.it (logs in via Keystone)</td></tr>
+<tr><td>Log in on a phone</td><td>Element X, "Sign in with SSO", homeserver <code>cadaxity.it</code></td></tr>
+<tr><td>Your chat address</td><td><code>@&lt;keystone username&gt;:cadaxity.it</code></td></tr>
+<tr><td>Start a call</td><td>Phone/video icon in the room header</td></tr>
+<tr><td>Group call backend</td><td>call.cadaxity.it (inside Element only; not a login page)</td></tr>
+<tr><td>Group call media</td><td>rtc.cadaxity.it (LiveKit)</td></tr>
+<tr><td>Call relay for blocked networks</td><td>turn.cadaxity.it (TURN, port 3478)</td></tr>
+<tr><td>Chat with someone on another server</td><td>Search their full address <code>@name:their-server</code></td></tr>
+<tr><td>Connect to IRC</td><td>DM @heisenbridge:cadaxity.it, send <code>help</code></td></tr>
+<tr><td>Bridge a room to IRC</td><td>Invite the bot, PLUMB from the network room, keep the room unencrypted</td></tr>
+<tr><td>Enable encryption</td><td>When creating a private room (off by default)</td></tr>
+<tr><td>Save your recovery key</td><td>Settings -&gt; Security &amp; Privacy (do this once)</td></tr>
+<tr><td>See logged-in devices</td><td>Settings -&gt; Sessions</td></tr>
+<tr><td>Report a message</td><td>Three-dot menu on the message -&gt; Report</td></tr>
+<tr><td>Get help</td><td>#help:cadaxity.it (https://matrix.to/#/#help:cadaxity.it) or info@starfed.org</td></tr>
+</tbody></table>
+<hr>
+<h2 id="14-glossary-plain-language">14. Glossary (plain language)</h2>
+<ul>
+<li><strong>Matrix</strong>: the open protocol (set of rules) that chat servers and apps use to talk to each other.</li>
+<li><strong>Homeserver</strong>: the server your account lives on. Ours is <code>cadaxity.it</code>, reachable technically at <code>matrix.cadaxity.it</code>, running the Synapse software.</li>
+<li><strong>Server name</strong>: the part after the <code>@</code> and <code>:</code> in a Matrix address. Ours is <code>cadaxity.it</code>.</li>
+<li><strong>Client</strong>: the app you use (Element Web, Element X, ...).</li>
+<li><strong>SSO / OIDC (OpenID Connect)</strong>: "single sign-on". Logging in once at Keystone logs you into chat too. Every client you use must support OIDC; password-only clients cannot sign in to cadaxity.it.</li>
+<li><strong>Federation</strong>: servers talking to each other so users on different servers can chat.</li>
+<li><strong>Room</strong>: a chat channel. Can be public (listed, anyone can join) or private (invite only).</li>
+<li><strong>DM (direct message)</strong>: a private conversation with specific people.</li>
+<li><strong>Space</strong>: a collection of rooms, like a folder.</li>
+<li><strong>Bridge</strong>: a bot that copies messages between Matrix and another system. Ours is Heisenbridge, connecting to IRC, one personal connection per user.</li>
+<li><strong>E2EE (end-to-end encryption)</strong>: messages scrambled on your device so only room members can read them; the server cannot.</li>
+<li><strong>Recovery key</strong>: the only backup of your encrypted history; store it safely.</li>
+<li><strong>TURN</strong>: a relay server that helps calls connect when a direct connection between two users is blocked by a firewall or router. Ours is <code>turn.cadaxity.it</code>.</li>
+<li><strong>SFU (LiveKit)</strong>: a server that mixes group call audio/video and sends each participant their own stream. Ours is <code>rtc.cadaxity.it</code>.</li>
+<li><strong>Legacy call</strong>: the older WebRTC call type, used mainly for one-to-one calls, direct or via TURN.</li>
+<li><strong>MatrixRTC / Matrix call</strong>: the newer call system (Element Call + LiveKit) used for group calls. Started from the call button in a room.</li>
+<li><strong>Element Call widget</strong>: the call interface loaded from <code>call.cadaxity.it</code> inside Element.</li>
+<li><strong>Well-known</strong>: small public files at <code>cadaxity.it/.well-known/matrix/...</code> that tell other servers and apps how to find and reach our homeserver.</li>
+<li><strong>Redaction</strong>: message deletion. Propagates to servers that received the message, but copies elsewhere (caches, screenshots, IRC logs) cannot be recalled.</li>
+</ul>
+</article>
+</main>
+<footer class="site-footer">
+  Starfed Guides · <a href="mailto:info@starfed.org">info@starfed.org</a> ·
+  <a href="https://matrix.to/#/#help:cadaxity.it">#help:cadaxity.it</a> ·
+  <a href="https://status.starfed.org/">status.starfed.org</a><br>
+  <a href="https://starfed.uptimepage.dev?utm_source=status-badge&utm_medium=badge&utm_campaign=embed" target="_blank" rel="noopener"><img src="https://starfed.uptimepage.dev/api/public/v1/badge.svg" alt="Starfed Status" height="20" loading="lazy" decoding="async"></a>
+</footer>
+</body>
+</html>

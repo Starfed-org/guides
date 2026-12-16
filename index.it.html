@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="constellation-dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starfed Guide</title>
+<meta name="description" content="Guide per i servizi che la community Starfed gestisce. Domande? info@starfed.org o #help:cadaxity.it.">
+<link rel="icon" href="assets/logo.png" type="image/png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="index.it.html"><img src="assets/logo.png" alt="Logo Starfed"><span>Starfed Guide</span></a>
+    <nav class="lang-switch"><a href="index.html">EN</a><a href="index.it.html" class="active">IT</a></nav>
+  </div>
+</header>
+<main class="container">
+  <section class="hero">
+    <h1>Starfed Guide</h1>
+    <p>Guide per i servizi che gestiamo. Domande? Scrivi a <a href="mailto:info@starfed.org">info@starfed.org</a> o chiedi in <a href="https://matrix.to/#/#help:cadaxity.it">#help:cadaxity.it</a>.</p>
+  </section>
+
+  <div class="search-wrap">
+    <input id="guide-search" type="search" placeholder="Trova una guida… (es. chat, accesso, media)" autocomplete="off">
+  </div>
+
+  <section class="cards" id="guide-cards">
+    <article class="card" data-search="cadaxity chat matrix guida utente accesso keystone element sso chiamate video irc bridge crittografia privacy aiuto base tutti nuovo leggila per prima">
+      <h2><a href="guides/cadaxity-chat/it.html">Cadaxity Chat (Matrix)</a></h2>
+      <p>Accesso, app Element, chiamate, bridge IRC, crittografia, privacy. Leggila per prima se sei nuovo/a.</p>
+      <div class="meta">
+        <span class="chip">chat</span><span class="chip">base</span>
+        <span class="chip time">~15 min</span>
+      </div>
+      <div class="langs">
+        <a href="guides/cadaxity-chat/it.html">Italiano</a>
+        <a href="guides/cadaxity-chat/en.html" class="ghost">English</a>
+      </div>
+    </article>
+
+    <article class="card" data-search="keystone account accesso login password autenticatore totp otp passkey phishing sicurezza sessioni gdpr cancellazione dati nome utente email tutti">
+      <h2><a href="guides/keystone-account/it.html">Keystone: account, accesso e sicurezza</a></h2>
+      <p>Il tuo login Starfed: password + autenticatore, regole anti-phishing, sessioni, cancellazione dei dati.</p>
+      <div class="meta">
+        <span class="chip">account</span><span class="chip">sicurezza</span>
+        <span class="chip time">~12 min</span>
+      </div>
+      <div class="langs">
+        <a href="guides/keystone-account/it.html">Italiano</a>
+        <a href="guides/keystone-account/en.html" class="ghost">English</a>
+      </div>
+    </article>
+
+    <article class="card" data-search="guardare film serie media jellyfin odyssey dine in fast food seer richieste tv telefono computer app quick connect streaming guarda ora video watch">
+      <h2><a href="guides/watching-media/it.html">Guardare film e serie</a></h2>
+      <p>La nostra libreria (Dine in) vs stream istantanei (Fast food), più le app Jellyfin su TV, telefono e computer.</p>
+      <div class="meta">
+        <span class="chip">media</span><span class="chip">jellyfin</span>
+        <span class="chip time">~12 min</span>
+      </div>
+      <div class="langs">
+        <a href="guides/watching-media/it.html">Italiano</a>
+        <a href="guides/watching-media/en.html" class="ghost">English</a>
+      </div>
+    </article>
+  </section>
+  <p class="no-results" id="no-results">Nessuna guida corrisponde. Prova un'altra parola, o chiedi in #help:cadaxity.it.</p>
+
+  <section style="margin-top:2.5rem">
+    <h2 style="font-family:var(--font-display)">Chiedere aiuto</h2>
+    <ul>
+      <li>Chat: <a href="https://matrix.to/#/#help:cadaxity.it">#help:cadaxity.it</a></li>
+      <li>Email: <a href="mailto:info@starfed.org">info@starfed.org</a></li>
+      <li>Un servizio è giù? <a href="https://status.starfed.org/">status.starfed.org</a></li>
+    </ul>
+  </section>
+</main>
+<footer class="site-footer">
+  Starfed Guide · <a href="mailto:info@starfed.org">info@starfed.org</a> ·
+  <a href="https://matrix.to/#/#help:cadaxity.it">#help:cadaxity.it</a> ·
+  <a href="https://status.starfed.org/">status.starfed.org</a><br>
+  <a href="https://starfed.uptimepage.dev?utm_source=status-badge&utm_medium=badge&utm_campaign=embed" target="_blank" rel="noopener"><img src="https://starfed.uptimepage.dev/api/public/v1/badge.svg" alt="Starfed Status" height="20" loading="lazy" decoding="async"></a>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

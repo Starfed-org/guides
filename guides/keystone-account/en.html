@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="constellation-dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keystone: Account, Sign-In &amp; Security - Starfed Guides</title>
+<meta name="description" content="Starfed community guides, in plain language. Guide della community Starfed, in parole semplici.">
+<link rel="icon" href="../../assets/logo.png" type="image/png">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="../../index.html"><img src="../../assets/logo.png" alt="Starfed logo"><span>Starfed Guides</span></a>
+    <nav class="lang-switch"><a href="en.html" class="active">EN</a><a href="it.html">IT</a></nav>
+  </div>
+</header>
+<main class="container">
+<nav class="breadcrumb"><a href="../../index.html">Guides</a> &rsaquo; Keystone: Account, Sign-In &amp; Security</nav>
+<article class="guide">
+<h1>Keystone: Account, Sign-In &amp; Security</h1>
+<nav class="toc"><strong>Contents</strong><ul>
+<li><a href="#1-what-keystone-is">1. What Keystone is</a></li>
+<li><a href="#2-your-username-follows-you-into-every-service">2. Your username follows you into every service</a></li>
+<li><a href="#3-signing-in-password-plus-one-time-code-two-steps">3. Signing in: password plus one-time code (two steps)</a></li>
+<li><a href="#4-passwords-and-password-reset-emails">4. Passwords and password reset emails</a></li>
+<li><a href="#5-managing-your-account-the-account-console">5. Managing your account: the account console</a></li>
+<li><a href="#6-staying-safe-phishing-and-impersonation-checklist">6. Staying safe: phishing and impersonation checklist</a></li>
+<li><a href="#7-your-data-and-privacy-gdpr">7. Your data and privacy (GDPR)</a></li>
+<li><a href="#8-which-services-use-keystone">8. Which services use Keystone</a></li>
+<li><a href="#9-getting-help">9. Getting help</a></li>
+<li><a href="#10-quick-reference">10. Quick reference</a></li>
+<li><a href="#11-glossary-plain-language">11. Glossary (plain language)</a></li>
+</ul></nav>
+<p>Keystone is the <strong>front door</strong> of Starfed. It is our single sign-on system: one username, one password, and one authenticator code log you into chat, media, email, and everything else. This guide explains what Keystone is, how your username travels into the other services, how the two-step sign-in works, how to stay safe from phishing, and how to request deletion of your data.</p>
+<p>No technical background is needed. Stuck? Email <strong>info@starfed.org</strong> or ask in <strong>#help:cadaxity.it</strong> at https://matrix.to/#/#help:cadaxity.it</p>
+<hr>
+<h2 id="1-what-keystone-is">1. What Keystone is</h2>
+<ul>
+<li>Keystone is our login system (technically a "identity provider", running Keycloak). Its login page is <strong>https://keystone.starfed.org/</strong> and it is the <strong>only</strong> page where you ever type your Starfed password.</li>
+<li>Your account lives in a "realm" called <strong>starfed</strong> (think of a realm as our organization's directory).</li>
+<li>There is <strong>no public sign-up</strong>. Accounts are created by staff. When your account is created, you receive an email from <strong>keystone@starfed.org</strong> with a link to set your first password; that link expires after 24 hours.</li>
+<li>You can log in with either your <strong>username</strong> or your <strong>email address</strong>.</li>
+</ul>
+<h3 id="11-the-golden-rule-of-addresses">1.1 The golden rule of addresses</h3>
+<p><strong>The only legitimate login page is https://keystone.starfed.org/</strong>. Always check the address bar before typing your password. Every Starfed service (chat, media, email, the watch portal) will redirect you to that exact address automatically; if a page asks for your password anywhere else, it is fake. Close it and tell us in the help room.</p>
+<hr>
+<h2 id="2-your-username-follows-you-into-every-service">2. Your username follows you into every service</h2>
+<p>One of the conveniences of Keystone is that your username is the same everywhere. Here is exactly where it appears:</p>
+<table>
+<thead><tr><th>Service</th><th>Address</th><th>Your identity there</th></tr></thead>
+<tbody>
+<tr><td>Keystone (the login itself)</td><td>https://keystone.starfed.org/</td><td>Your username, password, authenticator</td></tr>
+<tr><td>Chat (Matrix)</td><td>https://chat.cadaxity.it</td><td><code>@&lt;username&gt;:cadaxity.it</code>, created automatically on your first Keystone login. Your display name comes from your Keystone name.</td></tr>
+<tr><td>Media library (Jellyfin / Odyssey)</td><td>https://jellyfin.sardiniangale.org/</td><td>A Jellyfin user with the same username</td></tr>
+<tr><td>Requests (Seer)</td><td>https://seer.sardiniangale.org/</td><td>Signs in through your Jellyfin account</td></tr>
+<tr><td>Watch now (fast food)</td><td>https://watch.sardiniangale.org/fast/</td><td>Your Keystone email identifies your saved list</td></tr>
+<tr><td>Email (webmail / mailbox reader)</td><td>https://webmail.starfed.org/ and https://mailbox.starfed.org/</td><td>Signs in with Keystone; your mailbox address is separate (see below)</td></tr>
+<tr><td>Code repository (git)</td><td>https://git.dyno.cx/</td><td>Signs in with Keystone</td></tr>
+</tbody></table>
+<p>What this means in practice:</p>
+<ul>
+<li>If your Keystone username is <code>exampleuser</code>, your chat address is <code>@exampleuser:cadaxity.it</code> and your Jellyfin username is <code>exampleuser</code>.</li>
+<li>Your <strong>email address</strong> in Keystone is used for password-reset and notification emails. It is not the same as your username.</li>
+<li><strong>Your username cannot be changed.</strong> It is permanent: it is tied to your chat address and to your accounts on every service. If you really need a different username, email info@starfed.org and we will help you from there.</li>
+<li>When you log in to a service, Keystone shares only what that service needs: usually your username, display name, and email address. Services never see your password or your authenticator codes.</li>
+</ul>
+<hr>
+<h2 id="3-signing-in-password-plus-one-time-code-two-steps">3. Signing in: password plus one-time code (two steps)</h2>
+<p>Every sign-in has two steps:</p>
+<ol>
+<li><strong>Something you know</strong>: your username (or email) and password.</li>
+<li><strong>Something you have</strong>: a one-time code (OTP) from your authenticator app, or a passkey.</li>
+</ol>
+<h3 id="31-setting-up-for-the-first-time">3.1 Setting up for the first time</h3>
+<ol>
+<li>Go to https://keystone.starfed.org/ and log in with the temporary setup from the account-creation email (or your current password).</li>
+<li>Keystone will ask you to <strong>set up an authenticator</strong> (this is mandatory). Open any authenticator app on your phone and scan the QR code, or type the setup key manually. Any standard authenticator app works, for example: Google Authenticator, Microsoft Authenticator, Aegis, 2FAS, Ente Auth, Bitwarden, or any other TOTP app.</li>
+<li>Enter the 6-digit code the app shows you, to confirm it is set up.</li>
+<li>Optionally, Keystone also offers a <strong>passkey</strong> (WebAuthn): Face ID, Touch ID, Windows Hello, or a hardware security key such as a YubiKey. A passkey can be added as an additional sign-in method; it does not replace the authenticator app.</li>
+<li>Keystone will also ask you to verify your email address (a code is sent to it).</li>
+</ol>
+<h3 id="32-everyday-sign-in">3.2 Everyday sign-in</h3>
+<ol>
+<li>Open any Starfed service, or https://keystone.starfed.org/ directly.</li>
+<li>Enter username (or email) and password.</li>
+<li>Enter the current 6-digit code from your authenticator app.</li>
+<li>You are signed in, and the service you started from resumes.</li>
+</ol>
+<h3 id="33-about-those-codes-otp">3.3 About those codes (OTP)</h3>
+<ul>
+<li>The code changes every <strong>30 seconds</strong> and works only <strong>once</strong>.</li>
+<li>The code proves "something you have" (your phone). That is why a stolen password alone is not enough to get into your account.</li>
+<li><strong>NEVER share your password or any one-time code with anyone.</strong> Not with staff, not with "support", not in chat, not by email, not on a phone call. Starfed staff will <strong>never</strong> ask you for your password or a code.</li>
+<li>If someone messages you asking for a code "to fix your account", that is an attack. Do not reply with any code; report the message (see section 6).</li>
+</ul>
+<h3 id="34-if-you-lose-your-phone-or-authenticator">3.4 If you lose your phone or authenticator</h3>
+<p>Email <strong>info@starfed.org</strong> from your account email address. We will verify your identity and reset the authenticator so you can set up a new one. Do not create a new account; we will recover the existing one.</p>
+<h3 id="35-lost-your-email-or-password-or-think-your-account-was-stolen">3.5 Lost your email or password - or think your account was stolen?</h3>
+<p>If you can no longer access the email address on your account, or you believe someone else has gotten into your account:</p>
+<ol>
+<li>Email <strong>info@starfed.org</strong> (from any email address you currently have) or ask in <strong>#help:cadaxity.it</strong>, and say clearly: "I lost access to my account" or "I think my account has been stolen".</li>
+<li><strong>We suspend the account immediately.</strong> While we verify who the real owner is, the account stays suspended and nobody can sign in with it.</li>
+<li>To verify you, we will ask for things only the real owner would know or have (for example details about your account, your devices, or a call with a contact we know). Never send passwords or one-time codes.</li>
+<li>Once you are verified, we help you set a new password, a new email address if needed, and a fresh authenticator - and the account is reactivated.</li>
+</ol>
+<p>If you only forgot your password and still have access to your email, use the normal "Forgot password?" flow in section 4.2 instead.</p>
+<hr>
+<h2 id="4-passwords-and-password-reset-emails">4. Passwords and password reset emails</h2>
+<h3 id="41-password-rules">4.1 Password rules</h3>
+<p>Your password must be at least <strong>12 characters</strong> and must not contain your username or your email address. Use a passphrase or a password manager.</p>
+<h3 id="42-resetting-a-forgotten-password">4.2 Resetting a forgotten password</h3>
+<ul>
+<li>On the Keystone login page, use the <strong>"Forgot password?"</strong> link and enter your username or email.</li>
+<li>The reset email is sent <strong>only from keystone@starfed.org</strong> (display name "Keystone"). That is the <strong>only</strong> address a genuine reset email ever comes from.</li>
+<li>If you receive a password-reset email from <strong>any other address</strong>, it is a phishing attempt. Do not click any links in it, do not enter anything, and forward it to info@starfed.org or just delete it.</li>
+<li>The reset link is time-limited. If it expires, request a new one.</li>
+</ul>
+<h3 id="43-the-same-rule-for-official-accounts">4.3 The same rule for official accounts</h3>
+<ul>
+<li>Official Starfed staff contact you only from <strong>@starfed.org</strong> addresses (for example info@starfed.org, or a staff member's own @starfed.org mailbox). In chat, the server admins are the ones listed in the chat guide: <code>@sardiniangale:cadaxity.it</code>, <code>@ludosir:cadaxity.it</code>, and <code>@dynobytes:cadaxity.it</code>.</li>
+<li>If an account or email that is <strong>not</strong> from @starfed.org (and not one of the listed chat admins) claims to be staff, asks for your password, your one-time code, or your chat access token, it is fake. Never share your password, your OTP codes, or your chat access token with anyone.</li>
+</ul>
+<hr>
+<h2 id="5-managing-your-account-the-account-console">5. Managing your account: the account console</h2>
+<p>At https://keystone.starfed.org/ , after signing in, open <strong>Account</strong> (top right) to manage:</p>
+<ul>
+<li><strong>Personal info</strong>: your name and email address.</li>
+<li><strong>Password</strong>: change your password any time.</li>
+<li><strong>Authenticator / security keys</strong>: re-add or remove your authenticator app or passkey (you will be asked for a fresh code to confirm).</li>
+<li><strong>Sessions / devices</strong>: see every place you are currently signed in (browser, phone, apps) with approximate location and time. You can <strong>sign out</strong> individual sessions or <strong>all sessions</strong> at once. Do this immediately if you see a session you do not recognize, then change your password and email info@starfed.org.</li>
+<li><strong>Connected accounts / applications</strong>: the services that can use your Keystone login.</li>
+</ul>
+<h3 id="51-how-long-you-stay-signed-in">5.1 How long you stay signed in</h3>
+<p>Keystone keeps you signed in for convenience: an active session lasts up to <strong>30 days</strong>, and idle sessions time out after <strong>7 days</strong>. Some services add their own limits on top (for example, the watch portal asks you to sign in again every 30 days). Signing out everywhere is always possible from the account console.</p>
+<hr>
+<h2 id="6-staying-safe-phishing-and-impersonation-checklist">6. Staying safe: phishing and impersonation checklist</h2>
+<ul>
+<li>Type your password <strong>only</strong> at https://keystone.starfed.org/ . Check the address bar every time.</li>
+<li>Password-reset and account emails come <strong>only</strong> from <strong>keystone@starfed.org</strong>.</li>
+<li>Official staff are <strong>@starfed.org</strong> addresses and, in chat, the three listed admins. Everyone else is not staff, no matter what they claim.</li>
+<li><strong>Never</strong> share your password, your one-time codes, or your chat access token, with anyone, for any reason. Staff will never ask for them.</li>
+<li>If a page, email, or message pressures you ("urgent", "your account will be deleted", "verify now"), it is almost certainly fake. Stop and ask in #help:cadaxity.it before doing anything.</li>
+<li>If you think you entered your password or a code on a fake page: change your password immediately at keystone.starfed.org, sign out all sessions in the account console, and email info@starfed.org. Fast reporting limits the damage.</li>
+</ul>
+<hr>
+<h2 id="7-your-data-and-privacy-gdpr">7. Your data and privacy (GDPR)</h2>
+<h3 id="71-what-we-store-about-you">7.1 What we store about you</h3>
+<p>Your Keystone account holds: your username, email address, display name, your password (stored only as a secure hash), your authenticator/passkey registration, and sign-in events. Identity data is backed up nightly (02:17 UTC) into encrypted storage.</p>
+<h3 id="72-what-services-see">7.2 What services see</h3>
+<p>When you sign in to a service, Keystone tells that service your username, display name, and email address. Your password and authenticator secrets are never shared with any service.</p>
+<h3 id="73-deleting-your-account-and-data-right-to-erasure">7.3 Deleting your account and data (right to erasure)</h3>
+<p>To request deletion of your account and associated data (GDPR right to erasure), email <strong>info@starfed.org</strong> from the email address on your account, stating that you want your account deleted. What then happens:</p>
+<ol>
+<li>We verify the request comes from your account email.</li>
+<li>Your Keystone login is disabled and then deleted, which revokes all sessions and stops access to every connected service: chat, media (Jellyfin/Seer/watch), and email.</li>
+<li>Associated accounts are deactivated or removed: your chat account (<code>@username:cadaxity.it</code>) is deactivated, your media user is removed, your mailbox is handled per mail policy.</li>
+<li>Backups are kept only up to their retention window (for example, chat backups are kept 14 days) and are then overwritten; after that no copy remains on our systems.</li>
+</ol>
+<p>Two honest limits: (a) anything you sent to <strong>other servers</strong> (federated chat rooms, IRC channels, public rooms) was copied there at the time and is outside our control; we cannot delete other people's copies; (b) during the retention window, backup copies may still exist until they expire.</p>
+<p>You can also ask for a copy of your data (right of access) or to correct it (right to rectification) via the same email. You can correct your own name and email yourself in the account console.</p>
+<hr>
+<h2 id="8-which-services-use-keystone">8. Which services use Keystone</h2>
+<table>
+<thead><tr><th>Service</th><th>What you use it for</th></tr></thead>
+<tbody>
+<tr><td>Chat (Matrix / Element)</td><td>Creates <code>@&lt;username&gt;:cadaxity.it</code> on first login</td></tr>
+<tr><td>Media library (Jellyfin)</td><td>SSO button on the web; Quick Connect on apps</td></tr>
+<tr><td>Requests (Seer)</td><td>Signs in via your Jellyfin account</td></tr>
+<tr><td>Watch now (/fast/)</td><td>Keystone sign-in, 30-day session</td></tr>
+<tr><td>Email webmail + mailbox reader</td><td>Keystone sign-in, TOTP enforced</td></tr>
+<tr><td>Code repository (git.dyno.cx)</td><td>Keystone sign-in</td></tr>
+</tbody></table>
+<hr>
+<h2 id="9-getting-help">9. Getting help</h2>
+<ul>
+<li>Chat room: <strong>#help:cadaxity.it</strong>, open at https://matrix.to/#/#help:cadaxity.it</li>
+<li>Email: <strong>info@starfed.org</strong></li>
+<li>Service status: https://status.starfed.org/</li>
+</ul>
+<p>Tell us your username (not your password, never your code) and what you were doing when the problem happened.</p>
+<hr>
+<h2 id="10-quick-reference">10. Quick reference</h2>
+<table>
+<thead><tr><th>Task</th><th>Where / how</th></tr></thead>
+<tbody>
+<tr><td>Sign in</td><td>https://keystone.starfed.org/ (username or email + password + 6-digit code)</td></tr>
+<tr><td>Manage account, password, sessions, authenticators</td><td>Sign in, then Account (top right) at keystone.starfed.org</td></tr>
+<tr><td>Forgot password</td><td>"Forgot password?" on the login page; email arrives only from keystone@starfed.org</td></tr>
+<tr><td>Set up authenticator</td><td>First login forces it; any TOTP app works (QR code or setup key)</td></tr>
+<tr><td>Add a passkey</td><td>Account console, security keys (Face ID / Touch ID / Windows Hello / YubiKey)</td></tr>
+<tr><td>Sign out everywhere</td><td>Account console -&gt; sessions -&gt; sign out all</td></tr>
+<tr><td>Lost your phone</td><td>Email info@starfed.org from your account email</td></tr>
+<tr><td>Lost email access / account stolen</td><td>Email info@starfed.org - the account is suspended until we verify the real owner</td></tr>
+<tr><td>Request data deletion (GDPR)</td><td>Email info@starfed.org from your account email</td></tr>
+<tr><td>Report phishing / suspicious messages</td><td>info@starfed.org or #help:cadaxity.it</td></tr>
+<tr><td>Status page</td><td>https://status.starfed.org/</td></tr>
+</tbody></table>
+<hr>
+<h2 id="11-glossary-plain-language">11. Glossary (plain language)</h2>
+<ul>
+<li><strong>Keystone</strong>: our single sign-on system; the only place your Starfed password is entered.</li>
+<li><strong>Realm</strong>: the "starfed" directory inside Keystone that holds all our accounts.</li>
+<li><strong>SSO (single sign-on)</strong>: logging in once at Keystone and being signed in to all connected services.</li>
+<li><strong>OIDC (OpenID Connect)</strong>: the standard that lets services verify your Keystone login without ever seeing your password.</li>
+<li><strong>Password hash</strong>: a scrambled, one-way version of your password. We can verify your password from it but cannot recover the password itself.</li>
+<li><strong>TOTP / authenticator app</strong>: an app that generates a new 6-digit code every 30 seconds. Mandatory on your account.</li>
+<li><strong>OTP (one-time code)</strong>: those 6-digit codes. Single use, expire fast, never share them.</li>
+<li><strong>Passkey / WebAuthn</strong>: a modern sign-in using your device's biometrics or a hardware key (YubiKey). Optional extra on your account.</li>
+<li><strong>Session</strong>: a signed-in state on a device. Keystone sessions last up to 30 days (idle timeout 7 days); some services add shorter limits.</li>
+<li><strong>Required action</strong>: something Keystone makes you do at next login, like setting up the authenticator or verifying your email.</li>
+<li><strong>GDPR / right to erasure</strong>: your right to have your personal data deleted; request it by emailing info@starfed.org from your account email.</li>
+<li><strong>Phishing</strong>: fake pages or messages that try to trick you into giving away your password or codes.</li>
+</ul>
+</article>
+</main>
+<footer class="site-footer">
+  Starfed Guides · <a href="mailto:info@starfed.org">info@starfed.org</a> ·
+  <a href="https://matrix.to/#/#help:cadaxity.it">#help:cadaxity.it</a> ·
+  <a href="https://status.starfed.org/">status.starfed.org</a><br>
+  <a href="https://starfed.uptimepage.dev?utm_source=status-badge&utm_medium=badge&utm_campaign=embed" target="_blank" rel="noopener"><img src="https://starfed.uptimepage.dev/api/public/v1/badge.svg" alt="Starfed Status" height="20" loading="lazy" decoding="async"></a>
+</footer>
+</body>
+</html>
