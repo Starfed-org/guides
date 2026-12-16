@@ -225,7 +225,7 @@ def page(lang, title, body, breadcrumb, lang_links):
 <body>
 <header class="site-header">
   <div class="header-inner">
-    <a class="logo" href="../../{home}"><img src="../../assets/logo.png" alt="Starfed logo"><span>Starfed Guides</span></a>
+    <a class="logo" href="https://starfed.org"><img src="../../assets/logo.png" alt="Starfed logo"><span>Starfed Guides</span></a>
     <nav class="lang-switch">{lang_links}</nav>
   </div>
 </header>
